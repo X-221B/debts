@@ -3,175 +3,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0d1112">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <title>مدیریت بدهی‌ها</title>
 <style>
   :root {
-    --bg: #080808;
-    --bg-soft: #111111;
-    --card: #141414;
-    --surface: #1c1c1c;
+    --bg: #070909;
+    --bg-elevated: #0d1112;
+    --card: #111618;
+    --card-2: #161d20;
+    --surface: #1c2529;
+
     --rose: #F69679;
-    --rose-light: #FFC4B2;
-    --rose-pale: #FFE6DE;
-    --rose-dark: #C46245;
-    --rose-glow: rgba(246, 150, 121, 0.24);
-    --rose-border: rgba(246, 150, 121, 0.30);
+    --rose-rgb: 246, 150, 121;
+    --rose-light: #FFC7B7;
+    --rose-pale: #FFE8E0;
+    --rose-dark: #C86245;
+
     --jade: #116979;
-    --jade-light: #1E92A6;
-    --jade-pale: #C5EBF2;
-    --jade-dark: #0A414B;
-    --jade-glow: rgba(17, 105, 121, 0.28);
-    --jade-border: rgba(17, 105, 121, 0.45);
-    --text: #ffffff;
-    --text-muted: #b8b2ae;
-    --danger: #ff5c5c;
-    --danger-bg: rgba(220, 38, 38, 0.16);
-    --danger-border: rgba(220, 38, 38, 0.35);
-    --success: #F69679;
-    --success-bg: rgba(246, 150, 121, 0.14);
-    --success-border: rgba(246, 150, 121, 0.38);
-    --warning: #f59e0b;
-    --warning-bg: rgba(245, 158, 11, 0.14);
-    --warning-border: rgba(245, 158, 11, 0.35);
-    --radius: 18px;
+    --jade-rgb: 17, 105, 121;
+    --jade-light: #1D8FA4;
+    --jade-dark: #0A3F49;
+    --jade-pale: #C4EAF1;
+
+    --text: #F7FAFA;
+    --text-muted: #9FB0B5;
+    --border: rgba(17, 105, 121, 0.42);
+    --border-rose: rgba(246, 150, 121, 0.32);
+    --danger: #FF6B6B;
+    --danger-bg: rgba(255, 107, 107, 0.14);
+    --danger-border: rgba(255, 107, 107, 0.35);
+    --warning: #F5B041;
+    --warning-bg: rgba(245, 176, 65, 0.14);
+    --warning-border: rgba(245, 176, 65, 0.35);
+
+    --radius-xl: 22px;
+    --radius: 16px;
     --radius-sm: 12px;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    --shadow-accent: 0 6px 20px rgba(246, 150, 121, 0.16);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --shadow-rose: 0 8px 24px rgba(246, 150, 121, 0.22);
+    --shadow-jade: 0 8px 24px rgba(17, 105, 121, 0.3);
   }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
   body {
-    font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at top right, #0e2b32 0%, #090a0b 55%, #050505 100%);
+    font-family: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(17, 105, 121, 0.32) 0%, transparent 60%),
+      radial-gradient(700px 420px at 10% 110%, rgba(246, 150, 121, 0.16) 0%, transparent 60%),
+      linear-gradient(180deg, #080b0c 0%, #050606 100%);
     background-attachment: fixed;
     min-height: 100vh;
     color: var(--text);
     margin: 0;
-    padding: 12px;
-    line-height: 1.6;
+    padding: 12px 12px 36px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* ===== Header ===== */
   .app-header {
-    background: linear-gradient(135deg, #0d282e 0%, #0d0e10 55%, #261410 100%);
-    border: 1px solid var(--rose-border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
+    background:
+      linear-gradient(135deg, rgba(17, 105, 121, 0.36) 0%, rgba(13, 17, 18, 0.96) 52%, rgba(246, 150, 121, 0.16) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 16px 18px;
     margin-bottom: 12px;
-    color: var(--rose-pale);
-    box-shadow: var(--shadow), var(--shadow-accent);
+    box-shadow: var(--shadow), var(--shadow-jade);
     position: relative;
     overflow: hidden;
   }
-  .app-header::before {
+
+  .app-header::after {
     content: '';
     position: absolute;
-    top: -60%; left: -20%;
-    width: 70%; height: 220%;
-    background: radial-gradient(circle, rgba(246,150,121,0.16) 0%, transparent 70%);
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 45%);
     pointer-events: none;
   }
+
   .header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     position: relative;
     z-index: 1;
-    gap: 10px;
   }
+
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
   }
-  .brand-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid var(--rose);
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #178196 0%, #116979 55%, #0A3F49 100%);
+    border: 1.5px solid rgba(246, 150, 121, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 6px 16px rgba(17, 105, 121, 0.45);
+    flex-shrink: 0;
+  }
+
+  .brand-logo svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 17px;
     font-weight: 900;
     color: var(--rose-pale);
-    background: radial-gradient(circle, #1c2f34 0%, #0a0a0a 100%);
-    box-shadow: 0 0 12px rgba(17,105,121,0.45);
-    font-size: 17px;
+    letter-spacing: -0.2px;
   }
-  .app-header h1 { margin: 0; font-size: 18px; font-weight: 800; color: var(--rose-pale); }
+
+  .brand-text p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--jade-pale);
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
   .header-date {
-    background: rgba(17, 105, 121, 0.22);
-    border: 1px solid var(--jade-border);
-    padding: 5px 12px;
+    background: rgba(7, 9, 9, 0.55);
+    border: 1px solid var(--border-rose);
+    padding: 6px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--jade-pale);
+    color: var(--rose-light);
     white-space: nowrap;
+    backdrop-filter: blur(8px);
   }
+
+  /* ===== Toolbar ===== */
   .toolbar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     margin-bottom: 12px;
   }
+
   .tool-btn {
-    background: linear-gradient(180deg, #181a1c 0%, #111111 100%);
-    border: 1px solid var(--rose-border);
-    border-radius: var(--radius-sm);
-    padding: 10px 6px;
+    background: linear-gradient(180deg, #141a1c 0%, #0d1112 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 6px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    color: var(--rose-pale);
+    color: var(--text);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    transition: all 0.2s;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    gap: 5px;
+    transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     touch-action: manipulation;
   }
-  .tool-btn:hover, .tool-btn:active {
+
+  .tool-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tool-btn:hover {
     border-color: var(--rose);
-    box-shadow: 0 4px 14px rgba(246,150,121,0.2);
-    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(var(--rose-rgb), 0.18);
   }
-  .tool-btn span:first-child { font-size: 17px; }
+
+  .tool-btn .ico {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .tool-btn.primary-tool {
+    background: linear-gradient(135deg, #FFE0D5 0%, #F69679 48%, #C86245 100%);
+    color: #090b0c;
+    border-color: transparent;
+    box-shadow: var(--shadow-rose);
+  }
+
+  .tool-btn.primary-tool:hover {
+    filter: brightness(1.05);
+  }
+
   .tool-btn.active {
-    background: linear-gradient(135deg, #FFD8CC, #F69679 50%, #C46245);
-    color: #0a0a0a;
-    border-color: var(--rose-pale);
+    background: linear-gradient(135deg, #1D8FA4 0%, #116979 100%);
+    border-color: var(--rose);
+    color: #ffffff;
+    box-shadow: var(--shadow-jade);
   }
+
+  /* ===== Cards ===== */
   .card {
-    background: linear-gradient(180deg, #151719 0%, #101112 100%);
-    border: 1px solid var(--jade-border);
-    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(22, 29, 32, 0.96) 0%, rgba(13, 17, 18, 0.98) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
     padding: 16px;
     margin-bottom: 12px;
     box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
   }
-  .card h3 {
-    margin: 0 0 14px 0;
-    font-size: 15px;
-    color: var(--rose-light);
-    font-weight: 800;
-    letter-spacing: 0.2px;
-  }
-  .card-header {
+
+  .card-title-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 14px;
+    gap: 8px;
   }
-  .card-header h3 { margin: 0; }
+
+  .card-title-row h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--rose-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title-row .hint-pill {
+    font-size: 11px;
+    color: var(--jade-pale);
+    background: rgba(var(--jade-rgb), 0.22);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* ===== Add Form ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 620px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding-right: 2px;
+  }
+
+  input[type="text"], input[type="number"] {
+    font-family: inherit;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(var(--jade-rgb), 0.4);
+    font-size: 15px;
+    width: 100%;
+    background: #0a0e0f;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    font-weight: 600;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder { color: #5c6c70; font-weight: 400; }
+
+  input:focus {
+    outline: none;
+    border-color: var(--rose);
+    background: #120f0e;
+    box-shadow: 0 0 0 3px rgba(var(--rose-rgb), 0.18);
+  }
+
   .close-btn {
-    background: #1e1e1e;
-    border: 1px solid var(--rose-border);
+    background: #182023;
+    border: 1px solid var(--border);
     border-radius: 50%;
-    width: 32px; height: 32px;
+    width: 34px;
+    height: 34px;
     font-size: 18px;
     cursor: pointer;
     color: var(--rose-light);
@@ -179,145 +313,192 @@
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
-    touch-action: manipulation;
+    flex-shrink: 0;
   }
-  .close-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+
+  .close-btn:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
   }
-  @media (min-width: 600px) {
-    .form-grid { grid-template-columns: 1fr 1fr; }
-  }
-  .field { display: flex; flex-direction: column; }
-  .field label {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  input[type="text"], input[type="number"] {
-    font-family: inherit;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--jade-border);
-    font-size: 16px;
-    width: 100%;
-    background: #0c0e0f;
-    color: var(--text);
-    transition: all 0.2s;
-    font-weight: 500;
-    -webkit-appearance: none;
-  }
-  input::placeholder { color: #6f6965; }
-  input:focus {
-    outline: none;
-    border-color: var(--rose);
-    background: #14110f;
-    box-shadow: 0 0 0 3px rgba(246,150,121,0.18);
-  }
+
+  /* ===== Buttons ===== */
   .btn {
     font-family: inherit;
-    padding: 12px 18px;
+    padding: 12px 16px;
     border-radius: var(--radius-sm);
     border: none;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: transform 0.15s, filter 0.2s, box-shadow 0.2s;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     touch-action: manipulation;
   }
+
+  .btn:active { transform: scale(0.97); }
+
   .btn-primary {
-    background: linear-gradient(135deg, #FFE0D5 0%, #F69679 48%, #C46245 100%);
-    color: #0a0a0a;
-    box-shadow: 0 4px 14px rgba(246,150,121,0.28);
+    background: linear-gradient(135deg, #FFE0D5 0%, #F69679 45%, #C86245 100%);
+    color: #090b0c;
+    box-shadow: var(--shadow-rose);
   }
-  .btn-primary:hover { transform: translateY(-1px); }
+
   .btn-success {
-    background: linear-gradient(135deg, #FFC4B2 0%, #F69679 100%);
-    color: #0a0a0a;
+    background: linear-gradient(135deg, #FFC7B7 0%, #F69679 100%);
+    color: #090b0c;
   }
+
   .btn-danger {
     background: linear-gradient(135deg, #ff6b6b, #b91c1c);
-    color: #ffffff;
+    color: #fff;
   }
+
   .btn-gray {
-    background: #1b2426;
+    background: #182226;
     color: var(--jade-pale);
-    border: 1px solid var(--jade-border);
+    border: 1px solid var(--border);
   }
-  .btn-small { padding: 6px 12px; font-size: 12px; }
+
+  .btn-small { padding: 6px 11px; font-size: 11.5px; border-radius: 9px; }
   .btn-block { width: 100%; }
+
+  /* ===== Hero / Stats ===== */
   .stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
+
   @media (min-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+
   .stat-box {
-    background: #181a1b;
-    padding: 10px 6px;
-    border-radius: var(--radius-sm);
+    background: rgba(18, 24, 26, 0.88);
+    padding: 10px 8px;
+    border-radius: 13px;
     text-align: center;
-    border: 1px solid rgba(17, 105, 121, 0.28);
-    transition: transform 0.2s;
+    border: 1px solid rgba(var(--jade-rgb), 0.32);
+    transition: transform 0.18s, border-color 0.2s;
   }
-  .stat-box:hover { transform: translateY(-2px); }
+
+  .stat-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--rose-rgb), 0.45);
+  }
+
   .stat-box .label {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--text-muted);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.45;
     min-height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+
   .stat-box .value {
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 900;
     color: var(--text);
-    margin-top: 4px;
+    margin-top: 3px;
     line-height: 1.3;
     word-break: break-word;
   }
-  .stat-box.primary { background: linear-gradient(180deg, #261612 0%, #17100d 100%); border-color: var(--rose-border); }
-  .stat-box.primary .value { color: var(--rose-light); }
-  .stat-box.success { background: var(--success-bg); border-color: var(--success-border); }
-  .stat-box.success .value { color: var(--rose-pale); }
-  .stat-box.danger { background: var(--danger-bg); border-color: var(--danger-border); }
-  .stat-box.danger .value { color: #ffb3b3; }
-  .stat-box.warning { background: var(--warning-bg); border-color: var(--warning-border); }
-  .stat-box.warning .value { color: #fde68a; }
-  .stat-box.info { background: rgba(17, 105, 121, 0.24); border-color: var(--jade-border); }
+
+  .stat-box.primary {
+    background: linear-gradient(180deg, rgba(246, 150, 121, 0.18) 0%, rgba(18, 20, 21, 0.95) 100%);
+    border-color: var(--border-rose);
+  }
+  .stat-box.primary .value { color: var(--rose-pale); }
+
+  .stat-box.success {
+    background: rgba(17, 105, 121, 0.22);
+    border-color: rgba(29, 143, 164, 0.5);
+  }
+  .stat-box.success .value { color: var(--jade-pale); }
+
+  .stat-box.danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+  .stat-box.danger .value { color: #ffc2c2; }
+
+  .stat-box.warning {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+  }
+  .stat-box.warning .value { color: #fde3a7; }
+
+  .stat-box.info {
+    background: rgba(17, 105, 121, 0.28);
+    border-color: var(--border);
+  }
   .stat-box.info .value { color: var(--jade-pale); }
-  .stat-box.purple { background: rgba(17, 105, 121, 0.16); border-color: rgba(30, 146, 166, 0.4); }
-  .stat-box.purple .value { color: var(--jade-pale); }
-  .chart-wrap { display: flex; justify-content: center; margin: 14px 0 8px; }
-  .donut { width: 140px; height: 140px; }
+
+  .stat-box.purple {
+    background: rgba(var(--rose-rgb), 0.12);
+    border-color: rgba(var(--rose-rgb), 0.35);
+  }
+  .stat-box.purple .value { color: var(--rose-light); }
+
+  /* ===== Donut ===== */
+  .chart-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 6px;
+  }
+
+  .donut { width: 142px; height: 142px; }
+
   .chart-legend {
     display: flex;
     justify-content: center;
     gap: 20px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--text-muted);
     font-weight: 700;
   }
-  .chart-legend span { display: flex; align-items: center; gap: 6px; }
-  .chart-legend .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .loan-item {
-    background: #16181a;
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid rgba(246, 150, 121, 0.2);
+
+  .chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
+
+  .chart-legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ===== Loan Items ===== */
+  .loan-item {
+    background: linear-gradient(180deg, rgba(20, 27, 30, 0.96) 0%, rgba(14, 18, 20, 0.98) 100%);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(var(--jade-rgb), 0.35);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .loan-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--rose), var(--jade));
+    opacity: 0.85;
+  }
+
   .loan-header {
     display: flex;
     justify-content: space-between;
@@ -325,199 +506,277 @@
     cursor: pointer;
     user-select: none;
     gap: 8px;
+    padding-right: 6px;
   }
+
   .loan-name {
     font-weight: 800;
     color: var(--rose-pale);
     font-size: 14px;
     flex: 1;
   }
-  .loan-name-hint { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+  .loan-name-hint {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
   .loan-amount {
-    font-weight: 800;
+    font-weight: 900;
     color: var(--rose-light);
     font-size: 13px;
     white-space: nowrap;
   }
+
   .loan-info {
     font-size: 12px;
     color: var(--text-muted);
     margin-top: 8px;
-    line-height: 1.9;
+    line-height: 1.95;
+    padding-right: 6px;
   }
+
   .loan-info .paid-amount { color: var(--rose-light); font-weight: 800; }
   .loan-info .remaining-amount { color: var(--danger); font-weight: 800; }
-  .loan-info .penalty-amount { color: #ff9b9b; font-weight: 800; }
+  .loan-info .penalty-amount { color: #ff9e9e; font-weight: 800; }
   .loan-info .nearest-date { color: var(--jade-light); font-weight: 800; }
+
   .progress {
-    background: #232a2c;
-    height: 8px;
-    border-radius: 4px;
+    background: #1a2427;
+    height: 9px;
+    border-radius: 999px;
     overflow: hidden;
-    margin-top: 8px;
-    border: 1px solid rgba(17,105,121,0.35);
+    margin-top: 9px;
+    border: 1px solid rgba(var(--jade-rgb), 0.35);
+    margin-right: 6px;
   }
+
   .progress-bar {
-    background: linear-gradient(90deg, #C46245, #F69679, #FFE0D5);
+    background: linear-gradient(90deg, var(--jade-light), var(--rose), #FFE0D5);
     height: 100%;
     transition: width 0.4s;
-    border-radius: 4px;
+    border-radius: 999px;
   }
+
   .loan-detail {
     margin-top: 12px;
     padding: 12px;
-    background: #0e1011;
+    background: #0b0f10;
     border-radius: var(--radius-sm);
     display: none;
-    border: 1px solid var(--jade-border);
+    border: 1px solid var(--border);
   }
-  .loan-detail.open { display: block; animation: slideDown 0.25s ease-out; }
+
+  .loan-detail.open {
+    display: block;
+    animation: slideDown 0.24s ease-out;
+  }
+
   @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-8px); }
+    from { opacity: 0; transform: translateY(-7px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
   .detail-row {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 12.5px;
     padding: 6px 0;
-    border-bottom: 1px dotted rgba(246,150,121,0.18);
+    border-bottom: 1px dotted rgba(var(--jade-rgb), 0.28);
     gap: 8px;
   }
+
   .detail-row:last-child { border: none; }
   .detail-row span:first-child { color: var(--text-muted); }
   .detail-row span:last-child { font-weight: 700; color: var(--text); }
+
+  /* ===== Table ===== */
   .table-wrap {
     overflow-x: auto;
     margin-top: 12px;
     border-radius: var(--radius-sm);
     -webkit-overflow-scrolling: touch;
-    border: 1px solid rgba(17,105,121,0.3);
+    border: 1px solid rgba(var(--jade-rgb), 0.35);
+    background: #0b0f10;
   }
+
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 12px;
-    min-width: 900px;
-    background: #101213;
+    min-width: 920px;
   }
+
   th, td {
     padding: 8px 6px;
     text-align: center;
-    border-bottom: 1px solid rgba(17,105,121,0.18);
+    border-bottom: 1px solid rgba(var(--jade-rgb), 0.2);
     white-space: nowrap;
   }
+
   th {
-    background: #0e272d;
+    background: linear-gradient(180deg, #0f3a43 0%, #0b2a31 100%);
     color: var(--jade-pale);
     font-weight: 800;
     font-size: 11px;
   }
-  tr.paid { background: rgba(246, 150, 121, 0.10); }
-  tr.partial { background: rgba(245, 158, 11, 0.10); }
-  tr.overdue { background: rgba(220, 38, 38, 0.14); }
+
+  tr.paid { background: rgba(var(--rose-rgb), 0.08); }
+  tr.partial { background: rgba(245, 176, 65, 0.09); }
+  tr.overdue { background: rgba(255, 107, 107, 0.12); }
   tr.overdue td:first-child { border-right: 3px solid var(--danger); }
+
   .badge {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
     font-size: 10px;
     font-weight: 800;
     white-space: nowrap;
   }
-  .badge.paid { background: var(--success-bg); color: var(--rose-pale); border: 1px solid var(--rose-border); }
-  .badge.partial { background: var(--warning-bg); color: #fde68a; border: 1px solid var(--warning-border); }
-  .badge.pending { background: rgba(17,105,121,0.2); color: var(--jade-pale); border: 1px solid var(--jade-border); }
-  .badge.overdue { background: var(--danger-bg); color: #ffb3b3; border: 1px solid var(--danger-border); }
-  .payments-link {
-    background: rgba(17, 105, 121, 0.25);
+
+  .badge.paid {
+    background: rgba(var(--rose-rgb), 0.18);
+    color: var(--rose-pale);
+    border: 1px solid var(--border-rose);
+  }
+
+  .badge.partial {
+    background: var(--warning-bg);
+    color: #fde3a7;
+    border: 1px solid var(--warning-border);
+  }
+
+  .badge.pending {
+    background: rgba(var(--jade-rgb), 0.25);
     color: var(--jade-pale);
-    border: 1px solid var(--jade-border);
-    padding: 5px 12px;
+    border: 1px solid var(--border);
+  }
+
+  .badge.overdue {
+    background: var(--danger-bg);
+    color: #ffc2c2;
+    border: 1px solid var(--danger-border);
+  }
+
+  .payments-link {
+    background: rgba(var(--jade-rgb), 0.28);
+    color: var(--jade-pale);
+    border: 1px solid rgba(29, 143, 164, 0.45);
+    padding: 5px 11px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
     transition: all 0.2s;
-    touch-action: manipulation;
   }
-  .payments-link:hover { background: var(--jade); color: #ffffff; }
+
+  .payments-link:hover {
+    background: var(--jade);
+    color: #fff;
+  }
+
+  /* ===== Modals ===== */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
+    background: rgba(3, 5, 6, 0.8);
     display: none;
     justify-content: center;
     align-items: center;
     z-index: 100;
     padding: 16px;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
   }
-  .modal-backdrop.open { display: flex; animation: fadeIn 0.2s; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.2s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   .modal {
-    background: linear-gradient(180deg, #171a1c 0%, #101112 100%);
-    border: 1px solid var(--rose-border);
-    border-radius: var(--radius);
+    background: linear-gradient(180deg, #141b1e 0%, #0c1011 100%);
+    border: 1px solid var(--border-rose);
+    border-radius: var(--radius-xl);
     padding: 20px;
     max-width: 440px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: var(--shadow), var(--shadow-accent);
-    animation: slideUp 0.3s ease-out;
+    box-shadow: var(--shadow), var(--shadow-rose);
+    animation: slideUp 0.28s ease-out;
     color: var(--text);
   }
+
   @keyframes slideUp {
-    from { transform: translateY(20px); opacity: 0; }
+    from { transform: translateY(18px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
+
   @media (max-width: 600px) {
     .modal { max-width: 100%; max-height: 95vh; padding: 16px; }
   }
+
   .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  .modal-header h3 { margin: 0; font-size: 16px; color: var(--rose-light); }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--rose-light);
+    font-weight: 800;
+  }
+
   .modal-close {
-    background: #202426;
-    border: 1px solid var(--jade-border);
+    background: #1a2326;
+    border: 1px solid var(--border);
     border-radius: 50%;
-    width: 34px; height: 34px;
-    font-size: 20px;
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
     cursor: pointer;
     color: var(--jade-pale);
     display: flex;
     align-items: center;
     justify-content: center;
-    touch-action: manipulation;
   }
-  .modal-close:hover { background: var(--danger-bg); color: var(--danger); }
+
   .modal-body { font-size: 13px; line-height: 1.8; }
   .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
   .modal-actions .btn { flex: 1; }
+
   .checkbox-row {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
     padding: 10px 12px;
-    background: rgba(246, 150, 121, 0.10);
+    background: rgba(var(--rose-rgb), 0.10);
     border-radius: var(--radius-sm);
-    border: 1.5px solid var(--rose-border);
+    border: 1.5px solid var(--border-rose);
     cursor: pointer;
   }
+
   .checkbox-row input[type="checkbox"] {
-    width: 20px; height: 20px;
+    width: 20px;
+    height: 20px;
     margin: 0;
     cursor: pointer;
     accent-color: var(--rose);
     flex-shrink: 0;
   }
+
   .checkbox-row .checkbox-text {
     margin: 0;
     cursor: pointer;
@@ -526,26 +785,31 @@
     font-size: 13px;
     flex: 1;
   }
+
   .penalty-field { display: none; margin-bottom: 12px; }
   .penalty-field.open { display: block; animation: slideDown 0.2s; }
+
   .payment-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px 12px;
-    background: #1a1e20;
-    border: 1px solid var(--jade-border);
+    background: #12191b;
+    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     margin-bottom: 8px;
     gap: 8px;
   }
+
   .payment-item-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
   .payment-item-date { font-size: 11px; color: var(--text-muted); }
   .payment-item-amount { font-size: 14px; font-weight: 800; color: var(--rose-light); }
+
   .payment-delete {
     background: var(--danger-bg);
     border: 1px solid var(--danger-border);
-    width: 34px; height: 34px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     cursor: pointer;
     color: var(--danger);
@@ -553,25 +817,37 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
     flex-shrink: 0;
-    touch-action: manipulation;
   }
-  .payment-delete:hover { background: var(--danger); color: white; }
-  .empty { color: var(--text-muted); text-align: center; padding: 40px 20px; font-size: 14px; }
+
+  .empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 38px 20px;
+    font-size: 13.5px;
+  }
+
   .pay-info-box {
-    background: #10272c;
+    background: linear-gradient(135deg, rgba(var(--jade-rgb), 0.32) 0%, rgba(var(--rose-rgb), 0.10) 100%);
     border-radius: var(--radius-sm);
     padding: 12px;
     margin-bottom: 12px;
     font-size: 13px;
-    line-height: 1.8;
-    border: 1px solid var(--jade-border);
+    line-height: 1.85;
+    border: 1px solid var(--border);
     color: var(--jade-pale);
   }
-  .pay-info-box .remaining { color: var(--danger); font-weight: 800; font-size: 14px; }
-  .pay-info-box .surplus { color: var(--rose-light); font-weight: 800; }
-  .actions-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+  .pay-info-box .remaining { color: var(--rose-light); font-weight: 800; font-size: 14px; }
+  .pay-info-box .surplus { color: var(--jade-pale); font-weight: 800; }
+
+  .actions-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
   .scroll-hint {
     display: none;
     text-align: center;
@@ -580,151 +856,181 @@
     margin-top: 8px;
     font-style: italic;
   }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #0d0d0d; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb { background: #1b5662; border-radius: 4px; }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: #0b0f10; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #1a5560; border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--jade); }
+
   @media (max-width: 768px) {
-    body { padding: 8px; }
+    body { padding: 8px 8px 30px; }
     .scroll-hint { display: block; }
-    .toolbar { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tool-btn { padding: 8px 4px; font-size: 11px; }
-    .tool-btn span:first-child { font-size: 16px; }
-    .app-header { padding: 14px 16px; }
-    .app-header h1 { font-size: 16px; }
-    .header-date { font-size: 11px; padding: 4px 10px; }
+    .toolbar { gap: 6px; }
+    .tool-btn { padding: 9px 4px; font-size: 11px; }
+    .app-header { padding: 14px; }
+    .brand-text h1 { font-size: 15.5px; }
+    .header-date { font-size: 11px; padding: 4px 9px; }
   }
 </style>
 </head>
 <body>
 
-<header class="app-header">
-  <div class="header-row">
-    <div class="brand">
-      <div class="brand-icon">P</div>
-      <h1>مدیریت بدهی‌ها</h1>
-    </div>
-    <div class="header-date" id="todayLabel">—</div>
-  </div>
-</header>
+<div class="app-shell">
 
-<div class="toolbar">
-  <button class="tool-btn" onclick="toggleAddForm()" id="addToggleBtn">
-    <span>➕</span><span>وام جدید</span>
-  </button>
-  <button class="tool-btn" onclick="exportBackup()">
-    <span>💾</span><span>بکاپ</span>
-  </button>
-  <label class="tool-btn" style="cursor:pointer;">
-    <span>📥</span><span>بازیابی</span>
-    <input type="file" accept=".json" onchange="handleImport(event)" style="display:none;">
-  </label>
-  <button class="tool-btn" onclick="toggleOverdueFilter()" id="overdueFilterBtn">
-    <span>⚠️</span><span>عقب‌افتاده</span>
-  </button>
-</div>
-
-<div class="card" id="addFormCard" style="display:none;">
-  <div class="card-header">
-    <h3>افزودن وام جدید</h3>
-    <button class="close-btn" onclick="toggleAddForm()">×</button>
-  </div>
-  <div class="form-grid">
-    <div class="field">
-      <label>نام وام</label>
-      <input id="name" placeholder="مثلاً: وام بلوبانک">
-    </div>
-    <div class="field">
-      <label>مبلغ اصل وام (ریال)</label>
-      <input id="total" type="text" inputmode="numeric" placeholder="350,000,000" oninput="formatNumberInput(this)">
-    </div>
-    <div class="field">
-      <label>درصد سود سالانه (٪)</label>
-      <input id="rate" type="number" inputmode="decimal" step="0.01" placeholder="23">
-    </div>
-    <div class="field">
-      <label>تعداد اقساط</label>
-      <input id="count" type="number" inputmode="numeric" placeholder="12">
-    </div>
-    <div class="field">
-      <label>مبلغ کارمزد (ریال)</label>
-      <input id="fee" type="text" inputmode="numeric" placeholder="18,250,000" oninput="formatNumberInput(this)">
-    </div>
-    <div class="field">
-      <label>تاریخ دریافت وام</label>
-      <input id="startDate" placeholder="1405/07/10">
-    </div>
-    <div class="field">
-      <label>تاریخ اولین قسط</label>
-      <input id="firstDate" placeholder="1405/08/10">
-    </div>
-    <div class="field" style="justify-content: flex-end;">
-      <button class="btn btn-primary btn-block" onclick="addLoan()">➕ افزودن وام</button>
-    </div>
-  </div>
-</div>
-
-<div class="card">
-  <h3>📊 خلاصه</h3>
-  <div class="stats" id="stats"></div>
-  <div class="chart-wrap">
-    <svg class="donut" viewBox="0 0 36 36" id="donutChart"></svg>
-  </div>
-  <div class="chart-legend">
-    <span><span class="dot" style="background:#F69679"></span> پرداخت‌شده</span>
-    <span><span class="dot" style="background:#116979"></span> مانده</span>
-  </div>
-</div>
-
-<div class="card">
-  <h3>📋 لیست وام‌ها</h3>
-  <div id="list"></div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h3>ثبت پرداخت قسط</h3>
-      <button class="modal-close" onclick="closePayModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="pay-info-box" id="payInfo"></div>
-      <label class="checkbox-row">
-        <input type="checkbox" id="hasPenalty" onchange="togglePenaltyField()">
-        <span class="checkbox-text">قسط دارای دیرکرد و جریمه است</span>
-      </label>
-      <div class="penalty-field" id="penaltyField">
-        <div class="field">
-          <label>مبلغ جریمه این قسط (ریال)</label>
-          <input id="penaltyAmount" type="text" inputmode="numeric" placeholder="0" oninput="formatNumberInput(this); syncPayAmount();">
+  <header class="app-header">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 512 512">
+            <defs>
+              <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD6C9"/>
+                <stop offset="45%" stop-color="#F69679"/>
+                <stop offset="100%" stop-color="#C86245"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(256 256) rotate(-34) translate(-256 -256)">
+              <rect x="304" y="126" width="44" height="260" rx="22" fill="url(#rg)"/>
+              <rect x="234" y="176" width="44" height="210" rx="22" fill="url(#rg)"/>
+              <rect x="164" y="226" width="44" height="160" rx="22" fill="url(#rg)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>مدیریت بدهی‌ها</h1>
+          <p>مدیریت هوشمند وام‌ها و اقساط</p>
         </div>
       </div>
-      <div class="field">
-        <label>مبلغ پرداختی (ریال)</label>
-        <input id="payAmount" type="text" inputmode="numeric" oninput="formatNumberInput(this)">
-      </div>
-      <div class="field" style="margin-top: 12px;">
-        <label>تاریخ پرداخت</label>
-        <input id="payDate" placeholder="1405/07/10">
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-success" onclick="confirmPay()">✓ تأیید پرداخت</button>
-        <button class="btn btn-gray" onclick="closePayModal()">انصراف</button>
-      </div>
+      <div class="header-date" id="todayLabel">—</div>
     </div>
-  </div>
-</div>
+  </header>
 
-<div class="modal-backdrop" id="paymentsModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 id="paymentsModalTitle">پرداخت‌ها</h3>
-      <button class="modal-close" onclick="closePaymentsModal()">×</button>
+  <div class="toolbar">
+    <button class="tool-btn primary-tool" onclick="toggleAddForm()" id="addToggleBtn">
+      <span class="ico">➕</span><span>وام جدید</span>
+    </button>
+    <button class="tool-btn" onclick="exportBackup()">
+      <span class="ico">💾</span><span>بکاپ</span>
+    </button>
+    <label class="tool-btn" style="cursor:pointer;">
+      <span class="ico">📥</span><span>بازیابی</span>
+      <input type="file" accept=".json" onchange="handleImport(event)" style="display:none;">
+    </label>
+    <button class="tool-btn" onclick="toggleOverdueFilter()" id="overdueFilterBtn">
+      <span class="ico">⚠️</span><span>عقب‌افتاده</span>
+    </button>
+  </div>
+
+  <div class="card" id="addFormCard" style="display:none;">
+    <div class="card-title-row">
+      <h3>➕ افزودن وام جدید</h3>
+      <button class="close-btn" onclick="toggleAddForm()">×</button>
     </div>
-    <div class="modal-body">
-      <div id="paymentsList"></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>نام وام</label>
+        <input id="name" placeholder="مثلاً: وام بلوبانک">
+      </div>
+      <div class="field">
+        <label>مبلغ اصل وام (ریال)</label>
+        <input id="total" type="text" inputmode="numeric" placeholder="350,000,000" oninput="formatNumberInput(this)">
+      </div>
+      <div class="field">
+        <label>درصد سود سالانه (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" step="0.01" placeholder="23">
+      </div>
+      <div class="field">
+        <label>تعداد اقساط</label>
+        <input id="count" type="number" inputmode="numeric" placeholder="12">
+      </div>
+      <div class="field">
+        <label>مبلغ کارمزد (ریال)</label>
+        <input id="fee" type="text" inputmode="numeric" placeholder="18,250,000" oninput="formatNumberInput(this)">
+      </div>
+      <div class="field">
+        <label>تاریخ دریافت وام</label>
+        <input id="startDate" placeholder="1405/07/10">
+      </div>
+      <div class="field">
+        <label>تاریخ اولین قسط</label>
+        <input id="firstDate" placeholder="1405/08/10">
+      </div>
+      <div class="field" style="justify-content: flex-end;">
+        <button class="btn btn-primary btn-block" onclick="addLoan()">➕ ثبت وام</button>
+      </div>
     </div>
   </div>
+
+  <div class="card">
+    <div class="card-title-row">
+      <h3>📊 خلاصه وضعیت</h3>
+      <span class="hint-pill">به‌روزرسانی خودکار</span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="chart-wrap">
+      <svg class="donut" viewBox="0 0 36 36" id="donutChart"></svg>
+    </div>
+    <div class="chart-legend">
+      <span><span class="dot" style="background:#F69679"></span> پرداخت‌شده</span>
+      <span><span class="dot" style="background:#116979"></span> مانده</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title-row">
+      <h3>📋 لیست وام‌ها</h3>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <!-- Pay Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>ثبت پرداخت قسط</h3>
+        <button class="modal-close" onclick="closePayModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="pay-info-box" id="payInfo"></div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="hasPenalty" onchange="togglePenaltyField()">
+          <span class="checkbox-text">قسط دارای دیرکرد و جریمه است</span>
+        </label>
+        <div class="penalty-field" id="penaltyField">
+          <div class="field">
+            <label>مبلغ جریمه این قسط (ریال)</label>
+            <input id="penaltyAmount" type="text" inputmode="numeric" placeholder="0" oninput="formatNumberInput(this); syncPayAmount();">
+          </div>
+        </div>
+        <div class="field">
+          <label>مبلغ پرداختی (ریال)</label>
+          <input id="payAmount" type="text" inputmode="numeric" oninput="formatNumberInput(this)">
+        </div>
+        <div class="field" style="margin-top: 12px;">
+          <label>تاریخ پرداخت</label>
+          <input id="payDate" placeholder="1405/07/10">
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-success" onclick="confirmPay()">✓ تأیید پرداخت</button>
+          <button class="btn btn-gray" onclick="closePayModal()">انصراف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payments History Modal -->
+  <div class="modal-backdrop" id="paymentsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="paymentsModalTitle">پرداخت‌ها</h3>
+        <button class="modal-close" onclick="closePaymentsModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="paymentsList"></div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.1/dist/dexie.min.js"></script>
@@ -1237,7 +1543,7 @@ async function render() {
     const circ = 2 * Math.PI * 15.9155;
     const dashPaid = (paidPercent / 100) * circ;
     chartEl.innerHTML = `
-      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#232a2c" stroke-width="3.8"></circle>
+      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#182326" stroke-width="3.8"></circle>
       <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#116979" stroke-width="3.8"
               stroke-dasharray="${circ} ${circ}" stroke-dashoffset="0"></circle>
       <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#F69679" stroke-width="3.8"
@@ -1250,7 +1556,7 @@ async function render() {
   if (loans.length === 0) {
     list.innerHTML = filterOverdue
       ? '<div class="empty">هیچ وام عقب‌افتاده‌ای وجود ندارد ✓</div>'
-      : '<div class="empty">هنوز وامی ثبت نشده</div>';
+      : '<div class="empty">هنوز وامی ثبت نشده است؛ از دکمه «وام جدید» شروع کن.</div>';
     return;
   }
 
@@ -1271,7 +1577,7 @@ async function render() {
     html += `
       <div class="loan-item">
         <div class="loan-header" onclick="toggleDetail(${l.id})">
-          <div class="loan-name">${l.name} <span class="loan-name-hint">(کلیک برای جزئیات)</span></div>
+          <div class="loan-name">${l.name} <span class="loan-name-hint">(جزئیات)</span></div>
           <div class="loan-amount">${l.total.toLocaleString('fa-IR')} ریال</div>
         </div>
         <div class="loan-info">
@@ -1294,7 +1600,7 @@ async function render() {
           <div class="detail-row"><span>خالص دریافتی</span><span>${netReceived.toLocaleString('fa-IR')}</span></div>
           <div class="detail-row"><span>سود واقعی پرداختی</span><span>${(totalPayableLoan + loanPenalty - netReceived).toLocaleString('fa-IR')}</span></div>
           <div class="detail-row"><span>درصد سود واقعی</span><span>${realRate}٪</span></div>
-          <div class="detail-row" style="background:rgba(220,38,38,0.18);border:1px solid rgba(220,38,38,0.35);padding:8px;border-radius:6px;"><span><strong>جمع جریمه‌های این وام</strong></span><span><strong>${loanPenalty.toLocaleString('fa-IR')}</strong></span></div>
+          <div class="detail-row" style="background:rgba(255,107,107,0.14);border:1px solid rgba(255,107,107,0.35);padding:8px;border-radius:8px;"><span><strong>جمع جریمه‌های این وام</strong></span><span><strong>${loanPenalty.toLocaleString('fa-IR')}</strong></span></div>
           <div class="detail-row"><span>تاریخ دریافت وام</span><span>${l.startDate}</span></div>
           <div class="detail-row"><span>تاریخ اولین قسط</span><span>${l.firstDate}</span></div>
 
@@ -1345,9 +1651,9 @@ async function render() {
                     : '—';
 
                   const surplusHtml = surplusBefore > 0
-                    ? `<span style="color:#FFC4B2;font-weight:bold;">${surplusBefore.toLocaleString('fa-IR')}</span>` : '—';
+                    ? `<span style="color:#FFC7B7;font-weight:bold;">${surplusBefore.toLocaleString('fa-IR')}</span>` : '—';
                   const penaltyHtml = (i.penalty && i.penalty > 0)
-                    ? `<span style="color:#ff8080;font-weight:bold;">${i.penalty.toLocaleString('fa-IR')}</span>` : '—';
+                    ? `<span style="color:#ff8c8c;font-weight:bold;">${i.penalty.toLocaleString('fa-IR')}</span>` : '—';
 
                   return `
                     <tr class="${rowClass}">
@@ -1359,7 +1665,7 @@ async function render() {
                       <td>${surplusHtml}</td>
                       <td>${i.paid.toLocaleString('fa-IR')}</td>
                       <td>${paymentsHtml}</td>
-                      <td style="font-weight:bold;color:${realRemaining > 0 ? '#ff5c5c' : '#F69679'}">${realRemaining.toLocaleString('fa-IR')}</td>
+                      <td style="font-weight:bold;color:${realRemaining > 0 ? '#FF6B6B' : '#F69679'}">${realRemaining.toLocaleString('fa-IR')}</td>
                       <td>${badge}</td>
                       <td>
                         ${realStatus !== 'paid'
