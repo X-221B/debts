@@ -1,26 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="rose" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFE0D5"/>
-      <stop offset="45%" stop-color="#F69679"/>
-      <stop offset="100%" stop-color="#C46245"/>
-    </linearGradient>
-    <linearGradient id="jade" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0A4A56"/>
+    <linearGradient id="jadeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#168196"/>
       <stop offset="50%" stop-color="#116979"/>
-      <stop offset="100%" stop-color="#1D96AC"/>
+      <stop offset="100%" stop-color="#0A3F49"/>
     </linearGradient>
-    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#0D2A30"/>
-      <stop offset="60%" stop-color="#090A0B"/>
-      <stop offset="100%" stop-color="#050505"/>
-    </radialGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD6C9"/>
+      <stop offset="45%" stop-color="#F69679"/>
+      <stop offset="100%" stop-color="#C86245"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="186" fill="none" stroke="url(#jade)" stroke-width="20" opacity="0.85"/>
-  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#rose)" stroke-width="26"/>
-  <circle cx="256" cy="256" r="128" fill="none" stroke="url(#rose)" stroke-width="6" opacity="0.55"/>
-  <path d="M228 340 V172 H276 C312 172 332 190 332 218 C332 246 312 264 276 264 H228"
-        fill="none" stroke="url(#rose)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="342" cy="342" r="18" fill="#116979"/>
+
+  <!-- پس‌زمینه سبز یشمی -->
+  <rect width="512" height="512" rx="116" fill="url(#jadeBg)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>
+
+  <!-- سه خط مورب برعکس آدیداس (شیب \ و صعودی از راست به چپ) -->
+  <g transform="translate(256 256) rotate(-34) translate(-256 -256)">
+    <!-- میله راست (بلندترین) -->
+    <rect x="304" y="126" width="44" height="260" rx="22" fill="url(#roseGold)"/>
+    <!-- میله وسط -->
+    <rect x="234" y="176" width="44" height="210" rx="22" fill="url(#roseGold)"/>
+    <!-- میله چپ (کوتاه‌ترین) -->
+    <rect x="164" y="226" width="44" height="160" rx="22" fill="url(#roseGold)"/>
+  </g>
 </svg>
