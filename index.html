@@ -3,39 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#6366f1">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>مدیریت بدهی‌ها</title>
 <style>
   :root {
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --primary-light: #eef2ff;
-    --success: #10b981;
-    --success-light: #d1fae5;
-    --danger: #ef4444;
-    --danger-light: #fee2e2;
+    --bg: #080808;
+    --bg-soft: #111111;
+    --card: #141414;
+    --surface: #1c1c1c;
+    --rose: #F69679;
+    --rose-light: #FFC4B2;
+    --rose-pale: #FFE6DE;
+    --rose-dark: #C46245;
+    --rose-glow: rgba(246, 150, 121, 0.24);
+    --rose-border: rgba(246, 150, 121, 0.30);
+    --jade: #116979;
+    --jade-light: #1E92A6;
+    --jade-pale: #C5EBF2;
+    --jade-dark: #0A414B;
+    --jade-glow: rgba(17, 105, 121, 0.28);
+    --jade-border: rgba(17, 105, 121, 0.45);
+    --text: #ffffff;
+    --text-muted: #b8b2ae;
+    --danger: #ff5c5c;
+    --danger-bg: rgba(220, 38, 38, 0.16);
+    --danger-border: rgba(220, 38, 38, 0.35);
+    --success: #F69679;
+    --success-bg: rgba(246, 150, 121, 0.14);
+    --success-border: rgba(246, 150, 121, 0.38);
     --warning: #f59e0b;
-    --warning-light: #fef3c7;
-    --info: #3b82f6;
-    --info-light: #dbeafe;
-    --purple: #a855f7;
-    --purple-light: #f3e8ff;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-    --radius: 16px;
-    --radius-sm: 10px;
+    --warning-bg: rgba(245, 158, 11, 0.14);
+    --warning-border: rgba(245, 158, 11, 0.35);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    --shadow-accent: 0 6px 20px rgba(246, 150, 121, 0.16);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(135deg, #eef2f7 0%, #e0e7ff 100%);
+    background: radial-gradient(circle at top right, #0e2b32 0%, #090a0b 55%, #050505 100%);
     background-attachment: fixed;
     min-height: 100vh;
     color: var(--text);
@@ -45,21 +54,22 @@
     -webkit-font-smoothing: antialiased;
   }
   .app-header {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    background: linear-gradient(135deg, #0d282e 0%, #0d0e10 55%, #261410 100%);
+    border: 1px solid var(--rose-border);
     border-radius: var(--radius);
     padding: 18px 20px;
     margin-bottom: 12px;
-    color: white;
-    box-shadow: var(--shadow-lg);
+    color: var(--rose-pale);
+    box-shadow: var(--shadow), var(--shadow-accent);
     position: relative;
     overflow: hidden;
   }
   .app-header::before {
     content: '';
     position: absolute;
-    top: -50%; left: -20%;
-    width: 60%; height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    top: -60%; left: -20%;
+    width: 70%; height: 220%;
+    background: radial-gradient(circle, rgba(246,150,121,0.16) 0%, transparent 70%);
     pointer-events: none;
   }
   .header-row {
@@ -70,14 +80,34 @@
     z-index: 1;
     gap: 10px;
   }
-  .app-header h1 { margin: 0; font-size: 19px; font-weight: 700; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: var(--rose-pale);
+    background: radial-gradient(circle, #1c2f34 0%, #0a0a0a 100%);
+    box-shadow: 0 0 12px rgba(17,105,121,0.45);
+    font-size: 17px;
+  }
+  .app-header h1 { margin: 0; font-size: 18px; font-weight: 800; color: var(--rose-pale); }
   .header-date {
-    background: rgba(255,255,255,0.2);
-    padding: 6px 14px;
+    background: rgba(17, 105, 121, 0.22);
+    border: 1px solid var(--jade-border);
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    backdrop-filter: blur(10px);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--jade-pale);
     white-space: nowrap;
   }
   .toolbar {
@@ -87,36 +117,37 @@
     margin-bottom: 12px;
   }
   .tool-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #181a1c 0%, #111111 100%);
+    border: 1px solid var(--rose-border);
     border-radius: var(--radius-sm);
     padding: 10px 6px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
+    font-weight: 700;
+    color: var(--rose-pale);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
     transition: all 0.2s;
-    box-shadow: 0 2px 4px rgba(15,23,42,0.04);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.45);
     touch-action: manipulation;
   }
   .tool-btn:hover, .tool-btn:active {
-    background: var(--primary-light);
-    border-color: var(--primary);
+    border-color: var(--rose);
+    box-shadow: 0 4px 14px rgba(246,150,121,0.2);
     transform: translateY(-1px);
   }
   .tool-btn span:first-child { font-size: 17px; }
   .tool-btn.active {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary-dark);
+    background: linear-gradient(135deg, #FFD8CC, #F69679 50%, #C46245);
+    color: #0a0a0a;
+    border-color: var(--rose-pale);
   }
   .card {
-    background: var(--card);
+    background: linear-gradient(180deg, #151719 0%, #101112 100%);
+    border: 1px solid var(--jade-border);
     border-radius: var(--radius);
     padding: 16px;
     margin-bottom: 12px;
@@ -125,8 +156,9 @@
   .card h3 {
     margin: 0 0 14px 0;
     font-size: 15px;
-    color: var(--text);
-    font-weight: 700;
+    color: var(--rose-light);
+    font-weight: 800;
+    letter-spacing: 0.2px;
   }
   .card-header {
     display: flex;
@@ -136,20 +168,20 @@
   }
   .card-header h3 { margin: 0; }
   .close-btn {
-    background: var(--bg);
-    border: none;
+    background: #1e1e1e;
+    border: 1px solid var(--rose-border);
     border-radius: 50%;
     width: 32px; height: 32px;
     font-size: 18px;
     cursor: pointer;
-    color: var(--text-muted);
+    color: var(--rose-light);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
     touch-action: manipulation;
   }
-  .close-btn:hover { background: var(--danger-light); color: var(--danger); }
+  .close-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
   .form-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -162,27 +194,28 @@
   .field label {
     font-size: 12px;
     color: var(--text-muted);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 4px;
   }
   input[type="text"], input[type="number"] {
     font-family: inherit;
     padding: 12px 14px;
     border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--jade-border);
     font-size: 16px;
     width: 100%;
-    background: #f8fafc;
+    background: #0c0e0f;
     color: var(--text);
     transition: all 0.2s;
     font-weight: 500;
     -webkit-appearance: none;
   }
+  input::placeholder { color: #6f6965; }
   input:focus {
     outline: none;
-    border-color: var(--primary);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    border-color: var(--rose);
+    background: #14110f;
+    box-shadow: 0 0 0 3px rgba(246,150,121,0.18);
   }
   .btn {
     font-family: inherit;
@@ -190,7 +223,7 @@
     border-radius: var(--radius-sm);
     border: none;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.2s;
     display: inline-flex;
@@ -200,14 +233,24 @@
     touch-action: manipulation;
   }
   .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white;
-    box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+    background: linear-gradient(135deg, #FFE0D5 0%, #F69679 48%, #C46245 100%);
+    color: #0a0a0a;
+    box-shadow: 0 4px 14px rgba(246,150,121,0.28);
   }
   .btn-primary:hover { transform: translateY(-1px); }
-  .btn-success { background: var(--success); color: white; }
-  .btn-danger { background: var(--danger); color: white; }
-  .btn-gray { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .btn-success {
+    background: linear-gradient(135deg, #FFC4B2 0%, #F69679 100%);
+    color: #0a0a0a;
+  }
+  .btn-danger {
+    background: linear-gradient(135deg, #ff6b6b, #b91c1c);
+    color: #ffffff;
+  }
+  .btn-gray {
+    background: #1b2426;
+    color: var(--jade-pale);
+    border: 1px solid var(--jade-border);
+  }
   .btn-small { padding: 6px 12px; font-size: 12px; }
   .btn-block { width: 100%; }
   .stats {
@@ -218,18 +261,18 @@
   @media (min-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
   .stat-box {
-    background: var(--bg);
+    background: #181a1b;
     padding: 10px 6px;
     border-radius: var(--radius-sm);
     text-align: center;
-    border: 1px solid transparent;
+    border: 1px solid rgba(17, 105, 121, 0.28);
     transition: transform 0.2s;
   }
   .stat-box:hover { transform: translateY(-2px); }
   .stat-box .label {
     font-size: 11px;
     color: var(--text-muted);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.4;
     min-height: 30px;
     display: flex;
@@ -238,24 +281,24 @@
   }
   .stat-box .value {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text);
     margin-top: 4px;
     line-height: 1.3;
     word-break: break-word;
   }
-  .stat-box.primary { background: var(--primary-light); border-color: #c7d2fe; }
-  .stat-box.primary .value { color: var(--primary-dark); }
-  .stat-box.success { background: var(--success-light); border-color: #a7f3d0; }
-  .stat-box.success .value { color: #047857; }
-  .stat-box.danger { background: var(--danger-light); border-color: #fecaca; }
-  .stat-box.danger .value { color: #b91c1c; }
-  .stat-box.warning { background: var(--warning-light); border-color: #fde68a; }
-  .stat-box.warning .value { color: #b45309; }
-  .stat-box.info { background: var(--info-light); border-color: #bfdbfe; }
-  .stat-box.info .value { color: #1d4ed8; }
-  .stat-box.purple { background: var(--purple-light); border-color: #e9d5ff; }
-  .stat-box.purple .value { color: #7e22ce; }
+  .stat-box.primary { background: linear-gradient(180deg, #261612 0%, #17100d 100%); border-color: var(--rose-border); }
+  .stat-box.primary .value { color: var(--rose-light); }
+  .stat-box.success { background: var(--success-bg); border-color: var(--success-border); }
+  .stat-box.success .value { color: var(--rose-pale); }
+  .stat-box.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .stat-box.danger .value { color: #ffb3b3; }
+  .stat-box.warning { background: var(--warning-bg); border-color: var(--warning-border); }
+  .stat-box.warning .value { color: #fde68a; }
+  .stat-box.info { background: rgba(17, 105, 121, 0.24); border-color: var(--jade-border); }
+  .stat-box.info .value { color: var(--jade-pale); }
+  .stat-box.purple { background: rgba(17, 105, 121, 0.16); border-color: rgba(30, 146, 166, 0.4); }
+  .stat-box.purple .value { color: var(--jade-pale); }
   .chart-wrap { display: flex; justify-content: center; margin: 14px 0 8px; }
   .donut { width: 140px; height: 140px; }
   .chart-legend {
@@ -264,16 +307,16 @@
     gap: 20px;
     font-size: 12px;
     color: var(--text-muted);
-    font-weight: 600;
+    font-weight: 700;
   }
   .chart-legend span { display: flex; align-items: center; gap: 6px; }
   .chart-legend .dot { width: 10px; height: 10px; border-radius: 50%; }
   .loan-item {
-    background: #f8fafc;
+    background: #16181a;
     border-radius: var(--radius-sm);
     padding: 12px;
     margin-bottom: 10px;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(246, 150, 121, 0.2);
   }
   .loan-header {
     display: flex;
@@ -284,15 +327,15 @@
     gap: 8px;
   }
   .loan-name {
-    font-weight: 700;
-    color: var(--text);
+    font-weight: 800;
+    color: var(--rose-pale);
     font-size: 14px;
     flex: 1;
   }
   .loan-name-hint { font-size: 11px; color: var(--text-muted); font-weight: 500; }
   .loan-amount {
-    font-weight: 700;
-    color: var(--primary-dark);
+    font-weight: 800;
+    color: var(--rose-light);
     font-size: 13px;
     white-space: nowrap;
   }
@@ -302,19 +345,20 @@
     margin-top: 8px;
     line-height: 1.9;
   }
-  .loan-info .paid-amount { color: var(--success); font-weight: 700; }
-  .loan-info .remaining-amount { color: var(--danger); font-weight: 700; }
-  .loan-info .penalty-amount { color: #b91c1c; font-weight: 700; }
-  .loan-info .nearest-date { color: var(--warning); font-weight: 700; }
+  .loan-info .paid-amount { color: var(--rose-light); font-weight: 800; }
+  .loan-info .remaining-amount { color: var(--danger); font-weight: 800; }
+  .loan-info .penalty-amount { color: #ff9b9b; font-weight: 800; }
+  .loan-info .nearest-date { color: var(--jade-light); font-weight: 800; }
   .progress {
-    background: var(--bg);
+    background: #232a2c;
     height: 8px;
     border-radius: 4px;
     overflow: hidden;
     margin-top: 8px;
+    border: 1px solid rgba(17,105,121,0.35);
   }
   .progress-bar {
-    background: linear-gradient(90deg, var(--success), #34d399);
+    background: linear-gradient(90deg, #C46245, #F69679, #FFE0D5);
     height: 100%;
     transition: width 0.4s;
     border-radius: 4px;
@@ -322,10 +366,10 @@
   .loan-detail {
     margin-top: 12px;
     padding: 12px;
-    background: white;
+    background: #0e1011;
     border-radius: var(--radius-sm);
     display: none;
-    border: 1px solid var(--border);
+    border: 1px solid var(--jade-border);
   }
   .loan-detail.open { display: block; animation: slideDown 0.25s ease-out; }
   @keyframes slideDown {
@@ -337,89 +381,93 @@
     justify-content: space-between;
     font-size: 13px;
     padding: 6px 0;
-    border-bottom: 1px dotted var(--border);
+    border-bottom: 1px dotted rgba(246,150,121,0.18);
     gap: 8px;
   }
   .detail-row:last-child { border: none; }
   .detail-row span:first-child { color: var(--text-muted); }
-  .detail-row span:last-child { font-weight: 600; color: var(--text); }
+  .detail-row span:last-child { font-weight: 700; color: var(--text); }
   .table-wrap {
     overflow-x: auto;
     margin-top: 12px;
     border-radius: var(--radius-sm);
     -webkit-overflow-scrolling: touch;
+    border: 1px solid rgba(17,105,121,0.3);
   }
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 12px;
     min-width: 900px;
+    background: #101213;
   }
   th, td {
     padding: 8px 6px;
     text-align: center;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(17,105,121,0.18);
     white-space: nowrap;
   }
   th {
-    background: var(--bg);
-    color: var(--text);
-    font-weight: 700;
+    background: #0e272d;
+    color: var(--jade-pale);
+    font-weight: 800;
     font-size: 11px;
   }
-  tr.paid { background: #f0fdf4; }
-  tr.partial { background: #fefce8; }
-  tr.overdue { background: #fef2f2; }
+  tr.paid { background: rgba(246, 150, 121, 0.10); }
+  tr.partial { background: rgba(245, 158, 11, 0.10); }
+  tr.overdue { background: rgba(220, 38, 38, 0.14); }
   tr.overdue td:first-child { border-right: 3px solid var(--danger); }
   .badge {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
   }
-  .badge.paid { background: var(--success-light); color: #047857; }
-  .badge.partial { background: var(--warning-light); color: #b45309; }
-  .badge.pending { background: var(--bg); color: var(--text-muted); }
-  .badge.overdue { background: var(--danger-light); color: #b91c1c; }
+  .badge.paid { background: var(--success-bg); color: var(--rose-pale); border: 1px solid var(--rose-border); }
+  .badge.partial { background: var(--warning-bg); color: #fde68a; border: 1px solid var(--warning-border); }
+  .badge.pending { background: rgba(17,105,121,0.2); color: var(--jade-pale); border: 1px solid var(--jade-border); }
+  .badge.overdue { background: var(--danger-bg); color: #ffb3b3; border: 1px solid var(--danger-border); }
   .payments-link {
-    background: var(--primary-light);
-    color: var(--primary-dark);
-    border: none;
+    background: rgba(17, 105, 121, 0.25);
+    color: var(--jade-pale);
+    border: 1px solid var(--jade-border);
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     font-family: inherit;
     transition: all 0.2s;
     touch-action: manipulation;
   }
-  .payments-link:hover { background: var(--primary); color: white; }
+  .payments-link:hover { background: var(--jade); color: #ffffff; }
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(0, 0, 0, 0.78);
     display: none;
     justify-content: center;
     align-items: center;
     z-index: 100;
     padding: 16px;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
   }
   .modal-backdrop.open { display: flex; animation: fadeIn 0.2s; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal {
-    background: white;
+    background: linear-gradient(180deg, #171a1c 0%, #101112 100%);
+    border: 1px solid var(--rose-border);
     border-radius: var(--radius);
     padding: 20px;
     max-width: 440px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow), var(--shadow-accent);
     animation: slideUp 0.3s ease-out;
+    color: var(--text);
   }
   @keyframes slideUp {
     from { transform: translateY(20px); opacity: 0; }
@@ -434,21 +482,21 @@
     align-items: center;
     margin-bottom: 16px;
   }
-  .modal-header h3 { margin: 0; font-size: 16px; }
+  .modal-header h3 { margin: 0; font-size: 16px; color: var(--rose-light); }
   .modal-close {
-    background: var(--bg);
-    border: none;
+    background: #202426;
+    border: 1px solid var(--jade-border);
     border-radius: 50%;
     width: 34px; height: 34px;
     font-size: 20px;
     cursor: pointer;
-    color: var(--text-muted);
+    color: var(--jade-pale);
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: manipulation;
   }
-  .modal-close:hover { background: var(--danger-light); color: var(--danger); }
+  .modal-close:hover { background: var(--danger-bg); color: var(--danger); }
   .modal-body { font-size: 13px; line-height: 1.8; }
   .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
   .modal-actions .btn { flex: 1; }
@@ -458,23 +506,23 @@
     gap: 10px;
     margin-bottom: 12px;
     padding: 10px 12px;
-    background: var(--warning-light);
+    background: rgba(246, 150, 121, 0.10);
     border-radius: var(--radius-sm);
-    border: 1.5px solid #fde68a;
+    border: 1.5px solid var(--rose-border);
     cursor: pointer;
   }
   .checkbox-row input[type="checkbox"] {
     width: 20px; height: 20px;
     margin: 0;
     cursor: pointer;
-    accent-color: var(--warning);
+    accent-color: var(--rose);
     flex-shrink: 0;
   }
   .checkbox-row .checkbox-text {
     margin: 0;
     cursor: pointer;
     font-weight: 700;
-    color: #7d6608;
+    color: var(--rose-pale);
     font-size: 13px;
     flex: 1;
   }
@@ -485,17 +533,18 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 12px;
-    background: var(--bg);
+    background: #1a1e20;
+    border: 1px solid var(--jade-border);
     border-radius: var(--radius-sm);
     margin-bottom: 8px;
     gap: 8px;
   }
   .payment-item-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
   .payment-item-date { font-size: 11px; color: var(--text-muted); }
-  .payment-item-amount { font-size: 14px; font-weight: 700; color: var(--text); }
+  .payment-item-amount { font-size: 14px; font-weight: 800; color: var(--rose-light); }
   .payment-delete {
-    background: var(--danger-light);
-    border: none;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
     width: 34px; height: 34px;
     border-radius: 50%;
     cursor: pointer;
@@ -511,16 +560,17 @@
   .payment-delete:hover { background: var(--danger); color: white; }
   .empty { color: var(--text-muted); text-align: center; padding: 40px 20px; font-size: 14px; }
   .pay-info-box {
-    background: var(--primary-light);
+    background: #10272c;
     border-radius: var(--radius-sm);
     padding: 12px;
     margin-bottom: 12px;
     font-size: 13px;
     line-height: 1.8;
-    border: 1px solid #c7d2fe;
+    border: 1px solid var(--jade-border);
+    color: var(--jade-pale);
   }
-  .pay-info-box .remaining { color: var(--danger); font-weight: 700; font-size: 14px; }
-  .pay-info-box .surplus { color: var(--purple); font-weight: 700; }
+  .pay-info-box .remaining { color: var(--danger); font-weight: 800; font-size: 14px; }
+  .pay-info-box .surplus { color: var(--rose-light); font-weight: 800; }
   .actions-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .scroll-hint {
     display: none;
@@ -531,9 +581,9 @@
     font-style: italic;
   }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--bg); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  ::-webkit-scrollbar-track { background: #0d0d0d; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #1b5662; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--jade); }
   @media (max-width: 768px) {
     body { padding: 8px; }
     .scroll-hint { display: block; }
@@ -550,7 +600,10 @@
 
 <header class="app-header">
   <div class="header-row">
-    <h1>💰 مدیریت بدهی‌ها</h1>
+    <div class="brand">
+      <div class="brand-icon">P</div>
+      <h1>مدیریت بدهی‌ها</h1>
+    </div>
     <div class="header-date" id="todayLabel">—</div>
   </div>
 </header>
@@ -618,8 +671,8 @@
     <svg class="donut" viewBox="0 0 36 36" id="donutChart"></svg>
   </div>
   <div class="chart-legend">
-    <span><span class="dot" style="background:#10b981"></span> پرداخت‌شده</span>
-    <span><span class="dot" style="background:#ef4444"></span> مانده</span>
+    <span><span class="dot" style="background:#F69679"></span> پرداخت‌شده</span>
+    <span><span class="dot" style="background:#116979"></span> مانده</span>
   </div>
 </div>
 
@@ -628,7 +681,6 @@
   <div id="list"></div>
 </div>
 
-<!-- Pay modal -->
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <div class="modal-header">
@@ -663,7 +715,6 @@
   </div>
 </div>
 
-<!-- Payments history modal -->
 <div class="modal-backdrop" id="paymentsModal">
   <div class="modal">
     <div class="modal-header">
@@ -725,7 +776,7 @@ var jalaali = {
 
 <script>
 if (typeof Dexie === 'undefined') {
-  document.body.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:30px;text-align:center;font-family:Tahoma;background:white;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.1);"><div style="font-size:48px;">⚠️</div><h2 style="color:#ef4444;">خطا در بارگذاری</h2><p style="color:#64748b;line-height:1.8;">کتابخانه Dexie بارگذاری نشد.<br>لطفاً اتصال اینترنت خود را بررسی کنید و صفحه را رفرش کنید.</p></div>';
+  document.body.innerHTML = '<div style="max-width:500px;margin:60px auto;padding:30px;text-align:center;font-family:Tahoma;background:#141414;color:#fff;border:1px solid #F69679;border-radius:16px;"><div style="font-size:48px;">⚠️</div><h2 style="color:#ff6b6b;">خطا در بارگذاری</h2><p style="color:#b8b2ae;line-height:1.8;">کتابخانه Dexie بارگذاری نشد.<br>لطفاً اتصال اینترنت خود را بررسی کنید و صفحه را رفرش کنید.</p></div>';
   throw new Error('Dexie not loaded');
 }
 
@@ -735,7 +786,6 @@ db.version(1).stores({
   installments: '++id, loanId, number, dueDate, amount, paid, penalty, payments, status'
 });
 
-// ===== Helpers =====
 function formatNumberInput(el) {
   let raw = el.value.replace(/[^\d]/g, '');
   if (raw === '') { el.value = ''; return; }
@@ -792,7 +842,6 @@ function daysBetween(j1, j2) {
 }
 function monthKey(jDate) { return jDate.substring(0, 7); }
 
-// ===== FIX: date validation =====
 function jalaliMonthLength(y, m) {
   if (m <= 6) return 31;
   if (m <= 11) return 30;
@@ -804,7 +853,6 @@ function addMonthsSafe(j, n) {
   return res;
 }
 
-// ===== Chain computation =====
 function computeRemainingChain(insts) {
   const sorted = [...insts].sort((a,b) => a.number - b.number);
   let surplus = 0;
@@ -830,7 +878,6 @@ function computeStatus(inst, chainInfo) {
   return 'pending';
 }
 
-// ===== Add loan =====
 async function addLoan() {
   const name = document.getElementById('name').value.trim();
   const total = parseFormattedNumber(document.getElementById('total').value);
@@ -878,7 +925,6 @@ function toggleDetail(id) {
   if (el) el.classList.toggle('open');
 }
 
-// ===== Pay modal =====
 let currentPay = { loanId: null, instId: null };
 let baseRemaining = 0;
 
@@ -982,7 +1028,6 @@ async function confirmPay() {
   render();
 }
 
-// ===== Payment history modal =====
 async function showPayments(instId) {
   const inst = await db.installments.get(instId);
   if (!inst) return;
@@ -1024,7 +1069,6 @@ async function deletePayment(instId, paymentIndex) {
   showPayments(instId);
 }
 
-// ===== Backup/Restore =====
 async function exportBackup() {
   const loans = await db.loans.toArray();
   const installments = await db.installments.toArray();
@@ -1072,7 +1116,6 @@ async function handleImport(event) {
   event.target.value = '';
 }
 
-// ===== Filters =====
 let filterOverdue = false;
 function toggleOverdueFilter() {
   filterOverdue = !filterOverdue;
@@ -1090,14 +1133,12 @@ function loanHasOverdue(loan, allInsts, today) {
   });
 }
 
-// ===== Add form toggle =====
 function toggleAddForm() {
   const card = document.getElementById('addFormCard');
   card.style.display = card.style.display === 'none' ? 'block' : 'none';
   document.getElementById('addToggleBtn').classList.toggle('active');
 }
 
-// ===== Stats helpers =====
 function findNearestUnpaidDate(insts, chain) {
   const unpaid = insts.filter(i => { const c = chain[i.id]; return c && c.remaining > 0; });
   if (unpaid.length === 0) return null;
@@ -1129,7 +1170,6 @@ function computeDueThisMonth(loans, allInsts, todayJ) {
   return total;
 }
 
-// ===== Render =====
 async function render() {
   const allLoans = await db.loans.orderBy('createdAt').reverse().toArray();
   const allInsts = await db.installments.toArray();
@@ -1197,12 +1237,12 @@ async function render() {
     const circ = 2 * Math.PI * 15.9155;
     const dashPaid = (paidPercent / 100) * circ;
     chartEl.innerHTML = `
-      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#e2e8f0" stroke-width="3.8"></circle>
-      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#ef4444" stroke-width="3.8"
+      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#232a2c" stroke-width="3.8"></circle>
+      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#116979" stroke-width="3.8"
               stroke-dasharray="${circ} ${circ}" stroke-dashoffset="0"></circle>
-      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#10b981" stroke-width="3.8"
+      <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#F69679" stroke-width="3.8"
               stroke-dasharray="${dashPaid} ${circ}" stroke-dashoffset="0" transform="rotate(-90 18 18)"></circle>
-      <text x="18" y="19.5" text-anchor="middle" font-size="6" fill="#1e293b" font-weight="bold">${paidPercent.toFixed(1)}%</text>
+      <text x="18" y="19.5" text-anchor="middle" font-size="6" fill="#ffffff" font-weight="bold">${paidPercent.toFixed(1)}%</text>
     `;
   } else chartEl.innerHTML = '';
 
@@ -1254,7 +1294,7 @@ async function render() {
           <div class="detail-row"><span>خالص دریافتی</span><span>${netReceived.toLocaleString('fa-IR')}</span></div>
           <div class="detail-row"><span>سود واقعی پرداختی</span><span>${(totalPayableLoan + loanPenalty - netReceived).toLocaleString('fa-IR')}</span></div>
           <div class="detail-row"><span>درصد سود واقعی</span><span>${realRate}٪</span></div>
-          <div class="detail-row" style="background:#fee2e2;padding:8px;border-radius:6px;"><span><strong>جمع جریمه‌های این وام</strong></span><span><strong>${loanPenalty.toLocaleString('fa-IR')}</strong></span></div>
+          <div class="detail-row" style="background:rgba(220,38,38,0.18);border:1px solid rgba(220,38,38,0.35);padding:8px;border-radius:6px;"><span><strong>جمع جریمه‌های این وام</strong></span><span><strong>${loanPenalty.toLocaleString('fa-IR')}</strong></span></div>
           <div class="detail-row"><span>تاریخ دریافت وام</span><span>${l.startDate}</span></div>
           <div class="detail-row"><span>تاریخ اولین قسط</span><span>${l.firstDate}</span></div>
 
@@ -1305,9 +1345,9 @@ async function render() {
                     : '—';
 
                   const surplusHtml = surplusBefore > 0
-                    ? `<span style="color:#a855f7;font-weight:bold;">${surplusBefore.toLocaleString('fa-IR')}</span>` : '—';
+                    ? `<span style="color:#FFC4B2;font-weight:bold;">${surplusBefore.toLocaleString('fa-IR')}</span>` : '—';
                   const penaltyHtml = (i.penalty && i.penalty > 0)
-                    ? `<span style="color:#b91c1c;font-weight:bold;">${i.penalty.toLocaleString('fa-IR')}</span>` : '—';
+                    ? `<span style="color:#ff8080;font-weight:bold;">${i.penalty.toLocaleString('fa-IR')}</span>` : '—';
 
                   return `
                     <tr class="${rowClass}">
@@ -1319,7 +1359,7 @@ async function render() {
                       <td>${surplusHtml}</td>
                       <td>${i.paid.toLocaleString('fa-IR')}</td>
                       <td>${paymentsHtml}</td>
-                      <td style="font-weight:bold;color:${realRemaining > 0 ? '#ef4444' : '#10b981'}">${realRemaining.toLocaleString('fa-IR')}</td>
+                      <td style="font-weight:bold;color:${realRemaining > 0 ? '#ff5c5c' : '#F69679'}">${realRemaining.toLocaleString('fa-IR')}</td>
                       <td>${badge}</td>
                       <td>
                         ${realStatus !== 'paid'
