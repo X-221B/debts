@@ -1,4 +1,4 @@
-const CACHE_NAME = 'debt-manager-v4';
+const CACHE_NAME = 'debt-manager-v5';
 const ASSETS = [
   './',
   './index.html',
