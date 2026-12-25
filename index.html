@@ -40,22 +40,24 @@
     --shadow-card: 0 4px 18px rgba(46, 59, 56, 0.08);
     --shadow-lift: 0 12px 32px rgba(46, 59, 56, 0.14);
     --shadow-rose: 0 8px 22px rgba(232, 152, 122, 0.32);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --tabbar-height: 70px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; height: 100%; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
   body {
     font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
     background:
-      radial-gradient(1000px 600px at 90% -5%, rgba(46, 122, 111, 0.07), transparent 60%),
-      radial-gradient(800px 500px at 5% 105%, rgba(232, 152, 122, 0.10), transparent 60%),
+      radial-gradient(1000px 600px at 90% -5%, rgba(46, 122, 111, 0.10), transparent 60%),
+      radial-gradient(800px 500px at 5% 105%, rgba(232, 152, 122, 0.14), transparent 60%),
       linear-gradient(180deg, #FBF6EF 0%, #F5ECDF 100%);
     background-attachment: fixed;
     color: var(--ink);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 96px;
+    padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 60px);
   }
-  .app { max-width: 720px; margin: 0 auto; padding: 12px 14px; }
+  .app { max-width: 720px; margin: 0 auto; padding: 12px 14px 24px; }
 
   /* ===== Splash ===== */
   #splash {
@@ -69,20 +71,14 @@
   }
   #splash.hide { opacity: 0; pointer-events: none; }
   .splash-inner { text-align: center; animation: splashIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  @keyframes splashIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0)    scale(1); }
-  }
+  @keyframes splashIn { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .splash-logo {
     width: 132px; height: 132px; margin: 0 auto 22px;
     border-radius: 34px; overflow: hidden;
     box-shadow: 0 16px 44px rgba(46, 122, 111, 0.32), 0 4px 12px rgba(46, 59, 56, 0.12);
     animation: splashPulse 1.8s ease-in-out infinite;
   }
-  @keyframes splashPulse {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.05); }
-  }
+  @keyframes splashPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   .splash-logo svg { width: 100%; height: 100%; display: block; }
   .splash-title { font-size: 22px; font-weight: 900; color: var(--jade-deep); margin-bottom: 6px; letter-spacing: -0.3px; }
   .splash-sub { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
@@ -98,13 +94,38 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px 4px 14px; gap: 10px;
   }
-  .hello { display: flex; flex-direction: column; }
+  .hello { display: flex; flex-direction: column; min-width: 0; }
   .hello-hi { font-size: 15px; font-weight: 800; color: var(--jade-deep); }
   .hello-sub { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .eye-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(251, 246, 239, 0.65);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 3px 10px rgba(46, 59, 56, 0.08);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    touch-action: manipulation;
+  }
+  .eye-btn:active { transform: scale(0.94); }
+  .eye-btn.active {
+    background: var(--rose-pale);
+    border-color: var(--rose);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 4px 14px rgba(232, 152, 122, 0.35);
+  }
   .date-pill {
-    background: var(--paper); border: 1px solid var(--line-strong);
+    background: rgba(251, 246, 239, 0.65);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 3px 10px rgba(46, 59, 56, 0.08);
     padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    color: var(--jade-deep); box-shadow: var(--shadow-soft);
+    color: var(--jade-deep);
   }
 
   .view { display: block; }
@@ -118,24 +139,33 @@
   .section-head .count { font-size: 11.5px; color: var(--ink-faint); font-weight: 700; }
 
   .hero {
-    background: linear-gradient(135deg, #FFF6EE 0%, #FBE8DC 55%, #F7DEC9 100%);
-    border: 1px solid rgba(232, 152, 122, 0.30);
+    background: linear-gradient(135deg, rgba(255, 246, 238, 0.85) 0%, rgba(251, 232, 220, 0.85) 55%, rgba(247, 222, 201, 0.85) 100%);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: var(--r-xl);
     padding: 20px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow-card);
-    position: relative;
-    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.75) inset,
+      0 -1px 0 rgba(232, 152, 122, 0.10) inset,
+      var(--shadow-card),
+      0 8px 28px rgba(232, 152, 122, 0.14);
+    position: relative; overflow: hidden;
   }
   .hero::before {
     content: ''; position: absolute; top: -80px; left: -80px;
     width: 220px; height: 220px;
-    background: radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%);
+    background: radial-gradient(circle, rgba(255,255,255,0.55), transparent 70%);
     pointer-events: none;
   }
   .hero.overdue {
-    background: linear-gradient(135deg, #FCE4DE 0%, #F8D0C7 55%, #F2B8AC 100%);
+    background: linear-gradient(135deg, rgba(252, 228, 222, 0.92) 0%, rgba(248, 208, 199, 0.92) 55%, rgba(242, 184, 172, 0.92) 100%);
     border-color: rgba(199, 74, 61, 0.35);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.55) inset,
+      var(--shadow-card),
+      0 8px 28px rgba(199, 74, 61, 0.16);
   }
   .hero-label { font-size: 11.5px; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.5px; margin-bottom: 6px; position: relative; z-index: 1; }
   .hero.overdue .hero-label { color: var(--danger); }
@@ -148,7 +178,8 @@
     background: linear-gradient(135deg, #E8987A, #C46F4E); color: #fff;
     border: none; border-radius: 16px; padding: 14px 22px;
     font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
-    box-shadow: var(--shadow-rose); display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: var(--shadow-rose), 0 1px 0 rgba(255,255,255,0.4) inset;
+    display: inline-flex; align-items: center; gap: 8px;
     position: relative; z-index: 1; transition: transform 0.15s, filter 0.2s;
   }
   .hero-btn:active { transform: scale(0.97); }
@@ -161,9 +192,12 @@
   .overdue-list { margin-top: 14px; position: relative; z-index: 1; }
   .overdue-row {
     display: flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.62);
-    border: 1px solid rgba(199, 74, 61, 0.18);
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
   }
   .overdue-row:last-child { margin-bottom: 0; }
   .or-info { flex: 1; min-width: 0; }
@@ -181,10 +215,14 @@
   .or-pay:active { transform: scale(0.95); }
 
   .path-card {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-xl);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(252, 247, 238, 0.92) 100%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--r-xl);
     padding: 22px 18px 16px; margin-bottom: 14px;
-    box-shadow: var(--shadow-card); text-align: center;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.75) inset, var(--shadow-card);
+    text-align: center;
   }
   .path-title { font-size: 13px; font-weight: 800; color: var(--jade-deep); margin: 0 0 14px; }
   .ring-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -193,11 +231,27 @@
   .ring-label { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 10px; font-weight: 700; fill: var(--ink-soft); }
   .path-note { font-size: 13px; color: var(--ink-soft); font-weight: 500; line-height: 1.7; }
   .path-note strong { color: var(--jade-deep); font-weight: 800; }
+  .freedom-pill {
+    display: inline-block;
+    background: var(--jade-pale);
+    border: 1px solid rgba(46, 122, 111, 0.28);
+    color: var(--jade-deep);
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800;
+    margin-top: 4px;
+  }
+
+  /* Journey map */
+  .journey-svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  .journey-svg text { font-family: 'Vazirmatn', Tahoma, sans-serif; }
 
   .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
   .mini {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-md);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(252, 247, 238, 0.92) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--r-md);
     padding: 12px 8px; text-align: center; box-shadow: var(--shadow-soft);
   }
   .mini-label { font-size: 10.5px; color: var(--ink-faint); font-weight: 700; line-height: 1.4; margin-bottom: 4px; }
@@ -207,8 +261,11 @@
   .mini.danger .mini-value { color: var(--danger); }
 
   .stats-full-card {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(252, 247, 238, 0.92) 100%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--r-lg);
     padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-soft);
   }
   .stats-full-title { font-size: 13px; font-weight: 800; color: var(--jade-deep); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
@@ -217,8 +274,7 @@
   .stat-full {
     background: var(--paper); border: 1px solid var(--line);
     border-radius: var(--r-sm); padding: 10px 8px;
-    display: flex; flex-direction: column; gap: 2px;
-    text-align: center;
+    display: flex; flex-direction: column; gap: 2px; text-align: center;
   }
   .stat-full .sf-label { font-size: 10.5px; color: var(--ink-faint); font-weight: 700; line-height: 1.35; min-height: 28px; display: flex; align-items: center; justify-content: center; }
   .stat-full .sf-value { font-size: 13px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: break-word; }
@@ -232,8 +288,11 @@
   .stat-full.warning .sf-value { color: var(--warning); }
 
   .loan-card {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.95) 0%, rgba(252, 247, 238, 0.95) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--r-lg);
     padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-card);
     position: relative; overflow: hidden;
   }
@@ -293,10 +352,20 @@
     cursor: pointer; font-family: inherit; touch-action: manipulation;
   }
   .payments-link:hover { background: var(--jade); color: #fff; }
+  .stamp-mini {
+    display: inline-block;
+    margin-inline-start: 4px;
+    font-size: 13px;
+    line-height: 1;
+    vertical-align: middle;
+  }
 
   .month-card {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(252, 247, 238, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--r-lg);
     padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow-soft);
   }
   .month-head {
@@ -314,7 +383,6 @@
   .cal-item.paid .cal-item-amount { color: var(--jade); }
   .cal-item.paid .cal-item-title { color: var(--ink-faint); }
 
-  /* Calendar grid */
   .cal-nav {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line-strong);
@@ -367,75 +435,161 @@
   .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .cal-legend .dot { width: 10px; height: 10px; border-radius: 3px; }
 
+  .more-section { margin-bottom: 14px; }
+  .more-section-title {
+    font-size: 11px; font-weight: 800; color: var(--ink-faint);
+    letter-spacing: 0.5px; margin: 4px 6px 8px;
+  }
   .more-item {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
-    border: 1px solid var(--line); border-radius: var(--r-lg);
-    padding: 16px; margin-bottom: 10px;
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(252, 247, 238, 0.92) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--r-lg);
+    padding: 14px 16px; margin-bottom: 8px;
     display: flex; align-items: center; gap: 14px;
     cursor: pointer; box-shadow: var(--shadow-soft);
     transition: transform 0.15s, box-shadow 0.2s;
   }
   .more-item:active { transform: scale(0.98); }
   .more-item:hover { box-shadow: var(--shadow-card); }
+  .more-item.no-click { cursor: default; }
+  .more-item.no-click:active { transform: none; }
   .more-icon {
     width: 42px; height: 42px; border-radius: 12px; background: var(--rose-pale);
     display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
   }
   .more-icon.jade { background: var(--jade-pale); }
-  .more-text { flex: 1; }
+  .more-text { flex: 1; min-width: 0; }
   .more-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
   .more-sub { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
   .more-arrow { font-size: 16px; color: var(--ink-faint); flex-shrink: 0; }
 
+  .toggle-switch {
+    position: relative;
+    width: 46px; height: 26px;
+    background: var(--paper-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.22s, border-color 0.22s;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .toggle-switch .toggle-knob {
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 20px; height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(46, 59, 56, 0.20), 0 0 0 0.5px rgba(46, 59, 56, 0.08);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .toggle-switch.on {
+    background: var(--jade);
+    border-color: var(--jade);
+  }
+  .toggle-switch.on .toggle-knob {
+    transform: translateX(20px);
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--paper-3);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+  }
+  .seg-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    touch-action: manipulation;
+  }
+  .seg-btn.active {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(232, 152, 122, 0.35);
+  }
+
   .fab {
-    position: fixed; bottom: 88px; left: 20px;
+    position: fixed; bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 18px); left: 20px;
     width: 56px; height: 56px; border-radius: 18px;
     background: linear-gradient(135deg, #E8987A, #C46F4E);
     color: #fff; border: none; font-size: 28px; font-weight: 300;
-    cursor: pointer; box-shadow: var(--shadow-rose);
+    cursor: pointer;
+    box-shadow: var(--shadow-rose), 0 1px 0 rgba(255,255,255,0.4) inset;
     display: flex; align-items: center; justify-content: center;
     z-index: 40; transition: transform 0.2s, box-shadow 0.2s;
     touch-action: manipulation;
   }
   .fab:active { transform: scale(0.92); }
-  .fab:hover { box-shadow: 0 10px 28px rgba(232, 152, 122, 0.42); }
 
   .tabbar {
     position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(251, 246, 239, 0.94);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--line-strong);
+    background: rgba(251, 246, 239, 0.72);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border-top: 1px solid rgba(255, 255, 255, 0.60);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.7) inset,
+      0 -1px 0 rgba(46, 59, 56, 0.06),
+      0 -10px 30px rgba(46, 59, 56, 0.10);
     display: grid; grid-template-columns: repeat(4, 1fr);
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 8px 8px calc(8px + var(--safe-bottom));
     z-index: 45; max-width: 720px; margin: 0 auto;
+    height: var(--tabbar-height);
   }
   .tab {
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     padding: 6px 4px; cursor: pointer; background: none; border: none;
     font-family: inherit; border-radius: 12px; transition: background 0.15s;
     touch-action: manipulation;
+    position: relative;
   }
-  .tab:active { background: var(--paper-2); }
+  .tab:active { background: rgba(245, 236, 223, 0.6); }
   .tab-icon { font-size: 20px; line-height: 1; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
   .tab-label { font-size: 10.5px; font-weight: 700; color: var(--ink-faint); transition: color 0.2s; }
   .tab.active .tab-icon { opacity: 1; transform: scale(1.08); }
   .tab.active .tab-label { color: var(--rose-deep); }
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 3px;
+    background: var(--rose);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(232, 152, 122, 0.6);
+  }
 
   .modal-backdrop {
     position: fixed; inset: 0;
     background: rgba(46, 59, 56, 0.42);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: none; justify-content: center; align-items: flex-end;
     z-index: 100; padding: 0;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.88) 0%, rgba(252, 247, 238, 0.88) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
     border-top-left-radius: 28px; border-top-right-radius: 28px;
-    border-top: 1px solid var(--line-strong);
+    border-top: 1px solid rgba(255, 255, 255, 0.70);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.85) inset,
+      0 -10px 40px rgba(46, 59, 56, 0.22);
     padding: 20px 18px 26px; width: 100%; max-width: 520px;
     max-height: 92vh; overflow-y: auto;
-    box-shadow: 0 -10px 40px rgba(46, 59, 56, 0.20);
     animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
@@ -456,7 +610,7 @@
   input[type="text"], input[type="number"] {
     font-family: inherit; padding: 12px 14px;
     border-radius: var(--r-md); border: 1.5px solid var(--line-strong);
-    font-size: 15px; width: 100%; background: #FBFAF7; color: var(--ink);
+    font-size: 15px; width: 100%; background: rgba(251, 250, 247, 0.85); color: var(--ink);
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     font-weight: 600; -webkit-appearance: none;
   }
@@ -523,8 +677,19 @@
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
 
+  .stamp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stamp-item {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 10px;
+    display: flex; gap: 10px; align-items: center;
+  }
+  .stamp-big { font-size: 24px; flex-shrink: 0; }
+  .stamp-info { flex: 1; min-width: 0; }
+  .stamp-name { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .stamp-date { font-size: 10.5px; color: var(--ink-faint); margin-top: 2px; }
+
   .toast {
-    position: fixed; bottom: 110px; left: 50%;
+    position: fixed; bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 30px); left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: linear-gradient(135deg, #2E7A6F, #1B5D54);
     color: #fff; padding: 12px 22px; border-radius: 999px;
@@ -554,7 +719,6 @@
 </head>
 <body>
 
-<!-- Splash -->
 <div id="splash">
   <div class="splash-inner">
     <div class="splash-logo">
@@ -591,7 +755,10 @@
       <div class="hello-hi" id="greeting">سلام</div>
       <div class="hello-sub">یک قدم سبک‌تر، هر ماه</div>
     </div>
-    <div class="date-pill" id="todayLabel">—</div>
+    <div class="header-actions">
+      <button class="eye-btn" id="eyeBtn" onclick="togglePrivacy()" aria-label="حالت خصوصی">👁</button>
+      <div class="date-pill" id="todayLabel">—</div>
+    </div>
   </header>
 
   <main id="view-today" class="view">
@@ -624,36 +791,107 @@
     <div class="section-head">
       <h2>بیشتر</h2>
     </div>
-    <div class="more-item" onclick="exportExcel()">
-      <div class="more-icon">📊</div>
-      <div class="more-text">
-        <div class="more-title">خروجی اکسل (CSV)</div>
-        <div class="more-sub">همه‌ی وام‌ها و اقساط در یک فایل CSV</div>
+
+    <div class="more-section">
+      <div class="more-section-title">نمایش</div>
+      <div class="more-item no-click">
+        <div class="more-icon">🎨</div>
+        <div class="more-text">
+          <div class="more-title">نمای مسیر</div>
+          <div class="more-sub">شکل نمایش پیشرفت</div>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn" data-visual="ring" onclick="setVisual('ring')">حلقه</button>
+          <button class="seg-btn" data-visual="map" onclick="setVisual('map')">نقشه</button>
+        </div>
       </div>
-      <div class="more-arrow">‹</div>
     </div>
-    <div class="more-item" onclick="exportBackup()">
-      <div class="more-icon">💾</div>
-      <div class="more-text">
-        <div class="more-title">بکاپ کامل (JSON)</div>
-        <div class="more-sub">ذخیره‌ی همه‌ی داده‌ها در یک فایل</div>
+
+    <div class="more-section">
+      <div class="more-section-title">حس</div>
+      <div class="more-item no-click">
+        <div class="more-icon">🔊</div>
+        <div class="more-text">
+          <div class="more-title">صدای پرداخت</div>
+          <div class="more-sub">تینگ نرم روی ثبت پرداخت</div>
+        </div>
+        <div class="toggle-switch" id="soundToggle" onclick="toggleSound()"><div class="toggle-knob"></div></div>
       </div>
-      <div class="more-arrow">‹</div>
+      <div class="more-item no-click">
+        <div class="more-icon">📳</div>
+        <div class="more-text">
+          <div class="more-title">لرزش ملایم</div>
+          <div class="more-sub">ویبره‌ی کوتاه هنگام تأیید</div>
+        </div>
+        <div class="toggle-switch" id="vibrationToggle" onclick="toggleVibration()"><div class="toggle-knob"></div></div>
+      </div>
     </div>
-    <label class="more-item" style="cursor:pointer;">
-      <div class="more-icon jade">📥</div>
-      <div class="more-text">
-        <div class="more-title">بازیابی از بکاپ</div>
-        <div class="more-sub">برگرداندن داده‌ها از فایل JSON</div>
+
+    <div class="more-section">
+      <div class="more-section-title">یادآور مهربان</div>
+      <div class="more-item no-click">
+        <div class="more-icon">🔔</div>
+        <div class="more-text">
+          <div class="more-title">اعلان قسط</div>
+          <div class="more-sub">۳ روز قبل، روز سررسید، روز بعد</div>
+        </div>
+        <div class="toggle-switch" id="remindersToggle" onclick="toggleReminders()"><div class="toggle-knob"></div></div>
       </div>
-      <div class="more-arrow">‹</div>
-      <input type="file" accept=".json" onchange="handleImport(event)" style="display:none;">
-    </label>
-    <div class="more-item" style="cursor:default;">
-      <div class="more-icon jade">💚</div>
-      <div class="more-text">
-        <div class="more-title">داده‌ها کجا ذخیره می‌شوند؟</div>
-        <div class="more-sub">همه چیز روی همین گوشی، بدون اینترنت</div>
+      <div class="more-item" onclick="testReminder()" id="testReminderBtn" style="display:none;">
+        <div class="more-icon jade">✨</div>
+        <div class="more-text">
+          <div class="more-title">تست اعلان</div>
+          <div class="more-sub">یک یادآور آزمایشی بفرست</div>
+        </div>
+        <div class="more-arrow">‹</div>
+      </div>
+    </div>
+
+    <div class="more-section">
+      <div class="more-section-title">دستاورد</div>
+      <div class="more-item" onclick="showStamps()">
+        <div class="more-icon">🎖️</div>
+        <div class="more-text">
+          <div class="more-title">مهرهای من</div>
+          <div class="more-sub" id="stampCountSub">۰ مهر</div>
+        </div>
+        <div class="more-arrow">‹</div>
+      </div>
+    </div>
+
+    <div class="more-section">
+      <div class="more-section-title">داده‌ها</div>
+      <div class="more-item" onclick="exportExcel()">
+        <div class="more-icon">📊</div>
+        <div class="more-text">
+          <div class="more-title">خروجی اکسل (CSV)</div>
+          <div class="more-sub">خلاصه و جزئیات در یک فایل</div>
+        </div>
+        <div class="more-arrow">‹</div>
+      </div>
+      <div class="more-item" onclick="exportBackup()">
+        <div class="more-icon">💾</div>
+        <div class="more-text">
+          <div class="more-title">بکاپ کامل (JSON)</div>
+          <div class="more-sub">ذخیره‌ی همه‌ی داده‌ها</div>
+        </div>
+        <div class="more-arrow">‹</div>
+      </div>
+      <label class="more-item" style="cursor:pointer;">
+        <div class="more-icon jade">📥</div>
+        <div class="more-text">
+          <div class="more-title">بازیابی از بکاپ</div>
+          <div class="more-sub">برگرداندن داده‌ها از فایل</div>
+        </div>
+        <div class="more-arrow">‹</div>
+        <input type="file" accept=".json" onchange="handleImport(event)" style="display:none;">
+      </label>
+      <div class="more-item no-click">
+        <div class="more-icon jade">💚</div>
+        <div class="more-text">
+          <div class="more-title">داده‌ها کجا ذخیره می‌شوند؟</div>
+          <div class="more-sub">فقط روی همین گوشی، بدون اینترنت</div>
+        </div>
       </div>
     </div>
   </main>
@@ -756,6 +994,17 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="stampsModal">
+  <div class="modal">
+    <div class="modal-grabber"></div>
+    <div class="modal-header">
+      <h3>مهرهای من</h3>
+      <button class="modal-close" onclick="closeStampsModal()">×</button>
+    </div>
+    <div id="stampsList"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.1/dist/dexie.min.js"></script>
@@ -806,6 +1055,35 @@ db.version(1).stores({
   installments: '++id, loanId, number, dueDate, amount, paid, penalty, payments, status'
 });
 
+/* ===== Settings ===== */
+const defaultSettings = {
+  sound: true,
+  vibration: true,
+  reminders: false,
+  visual: 'ring'
+};
+let settings = { ...defaultSettings };
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('debtSettings') || '{}');
+    settings = { ...defaultSettings, ...saved };
+  } catch (e) { settings = { ...defaultSettings }; }
+}
+function saveSettings() {
+  try { localStorage.setItem('debtSettings', JSON.stringify(settings)); } catch (e) {}
+}
+loadSettings();
+
+/* ===== Privacy ===== */
+let privacyMode = false;
+function togglePrivacy() {
+  privacyMode = !privacyMode;
+  document.getElementById('eyeBtn').classList.toggle('active', privacyMode);
+  document.getElementById('eyeBtn').textContent = privacyMode ? '🙈' : '👁';
+  render();
+}
+
+/* ===== State ===== */
 let currentTab = 'today';
 let filterOverdue = false;
 let currentPay = { loanId: null, instId: null };
@@ -815,9 +1093,18 @@ let calYear = null;
 let calMonth = null;
 
 const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const STAMPS = ['🌱', '✨', '💚', '🪙', '🍀', '🌟'];
 
+/* ===== Helpers ===== */
 function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
-function formatRial(n) { return Number(n).toLocaleString('fa-IR'); }
+function formatRialRaw(n) { return Number(n).toLocaleString('fa-IR'); }
+function formatRial(n) {
+  if (privacyMode) {
+    const s = formatRialRaw(n);
+    return '•'.repeat(Math.min(s.length, 8));
+  }
+  return formatRialRaw(n);
+}
 function monthLabel(mk) {
   const parts = mk.split('/').map(Number);
   return JALALI_MONTHS[parts[1]-1] + ' ' + toFa(parts[0]);
@@ -842,6 +1129,7 @@ function switchTab(tab) {
   document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
   document.getElementById('view-' + tab).classList.remove('hidden');
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  if (tab === 'more') updateMoreTabUI();
   render();
 }
 function openAddLoan() {
@@ -920,7 +1208,7 @@ function addMonthsSafe(j, n) {
 function jalaliWeekdayStart(y, m) {
   const g = jalaali.toGregorian(y, m, 1);
   const d = new Date(g.gy, g.gm - 1, g.gd);
-  return (d.getDay() + 1) % 7; // شنبه=۰ ... جمعه=۶
+  return (d.getDay() + 1) % 7;
 }
 
 function computeRemainingChain(insts) {
@@ -966,7 +1254,197 @@ function loanHasOverdue(loan, allInsts, today) {
     return compareJalaliDate(i.dueDate, todayStr) < 0;
   });
 }
+function computeFreedomDate(loans, insts) {
+  let lastDate = null;
+  for (const loan of loans) {
+    const li = insts.filter(i => i.loanId === loan.id);
+    const chain = computeRemainingChain(li);
+    for (const inst of li) {
+      const c = chain[inst.id];
+      if (!c || c.remaining <= 0) continue;
+      if (!lastDate || compareJalaliDate(inst.dueDate, lastDate) > 0) {
+        lastDate = inst.dueDate;
+      }
+    }
+  }
+  return lastDate;
+}
 
+/* ===== Sound + Vibration ===== */
+let _audioCtx = null;
+function getAudioCtx() {
+  if (!_audioCtx) {
+    try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
+  }
+  if (_audioCtx.state === 'suspended') {
+    try { _audioCtx.resume(); } catch(e) {}
+  }
+  return _audioCtx;
+}
+function playPaySound() {
+  if (!settings.sound) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(1046, t);
+    osc1.frequency.exponentialRampToValueAtTime(1318, t + 0.08);
+
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(523, t);
+    osc2.frequency.exponentialRampToValueAtTime(659, t + 0.08);
+
+    g1.gain.setValueAtTime(0.0001, t);
+    g1.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+    g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.055, t + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+
+    osc1.connect(g1); g1.connect(ctx.destination);
+    osc2.connect(g2); g2.connect(ctx.destination);
+
+    osc1.start(t); osc1.stop(t + 0.6);
+    osc2.start(t); osc2.stop(t + 0.4);
+  } catch (e) {}
+}
+function vibrate(ms) {
+  if (!settings.vibration) return;
+  if (navigator.vibrate) {
+    try { navigator.vibrate(ms); } catch (e) {}
+  }
+}
+
+/* ===== Settings toggles ===== */
+function setVisual(v) {
+  settings.visual = v;
+  saveSettings();
+  updateMoreTabUI();
+  render();
+}
+function toggleSound() {
+  settings.sound = !settings.sound;
+  saveSettings();
+  updateMoreTabUI();
+  if (settings.sound) playPaySound();
+}
+function toggleVibration() {
+  settings.vibration = !settings.vibration;
+  saveSettings();
+  updateMoreTabUI();
+  if (settings.vibration) vibrate(30);
+}
+async function toggleReminders() {
+  if (settings.reminders) {
+    settings.reminders = false;
+    saveSettings();
+    updateMoreTabUI();
+    showToast('یادآور خاموش شد');
+    return;
+  }
+  if (!('Notification' in window)) {
+    showToast('مرورگرت از اعلان پشتیبانی نمی‌کنه');
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm === 'default') {
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = 'denied'; }
+  }
+  if (perm !== 'granted') {
+    showToast('برای یادآور، اجازه‌ی اعلان لازمه');
+    return;
+  }
+  settings.reminders = true;
+  saveSettings();
+  updateMoreTabUI();
+  showToast('یادآور روشن شد 🔔');
+  checkReminders();
+}
+function testReminder() {
+  if (Notification.permission !== 'granted') {
+    showToast('اول یادآور رو روشن کن');
+    return;
+  }
+  try {
+    new Notification('تست یادآور', {
+      body: 'این یک اعلان آزمایشیه — همه‌چیز درست کار می‌کنه ✨',
+      icon: 'icon.svg',
+      tag: 'test_' + Date.now()
+    });
+    showToast('اعلان تست فرستاده شد ✓');
+  } catch (e) {
+    showToast('اعلان فرستاده نشد');
+  }
+}
+
+async function checkReminders() {
+  if (!settings.reminders) return;
+  if (!('Notification' in window)) return;
+  if (Notification.permission !== 'granted') return;
+  let sent = {};
+  try { sent = JSON.parse(localStorage.getItem('sentReminders') || '{}'); } catch(e) { sent = {}; }
+  const today = todayJalali();
+  const loans = await db.loans.toArray();
+  const insts = await db.installments.toArray();
+  for (const loan of loans) {
+    const li = insts.filter(i => i.loanId === loan.id);
+    const chain = computeRemainingChain(li);
+    for (const inst of li) {
+      const c = chain[inst.id];
+      if (!c || c.remaining <= 0) continue;
+      const dueJ = parseJalali(inst.dueDate);
+      const daysLeft = daysBetween(today, dueJ);
+      const key = 'i' + inst.id + '_d' + daysLeft;
+      if (sent[key]) continue;
+      let title = '', body = '';
+      if (daysLeft === 3) {
+        title = '۳ روز تا قسط';
+        body = `قسط ${toFa(inst.number)} از ${loan.name} — ${formatRialRaw(c.remaining)} ریال`;
+      } else if (daysLeft === 0) {
+        title = 'امروز روز قسطه';
+        body = `${loan.name} — ${formatRialRaw(c.remaining)} ریال`;
+      } else if (daysLeft === -1) {
+        title = 'یه قسط عقب افتاده';
+        body = `${loan.name} — ${formatRialRaw(c.remaining)} ریال`;
+      } else {
+        continue;
+      }
+      try {
+        new Notification(title, { body, icon: 'icon.svg', tag: key });
+        sent[key] = Date.now();
+      } catch (e) {}
+    }
+  }
+  // پاک‌سازی نگه‌داری بیش از ۳۰ روز
+  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  for (const k of Object.keys(sent)) if (sent[k] < cutoff) delete sent[k];
+  try { localStorage.setItem('sentReminders', JSON.stringify(sent)); } catch(e) {}
+}
+
+/* ===== More tab UI ===== */
+function updateMoreTabUI() {
+  const s = document.getElementById('soundToggle'); if (s) s.classList.toggle('on', settings.sound);
+  const v = document.getElementById('vibrationToggle'); if (v) v.classList.toggle('on', settings.vibration);
+  const r = document.getElementById('remindersToggle'); if (r) r.classList.toggle('on', settings.reminders);
+  const t = document.getElementById('testReminderBtn'); if (t) t.style.display = settings.reminders ? 'flex' : 'none';
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.visual === settings.visual);
+  });
+  db.installments.toArray().then(insts => {
+    const n = insts.filter(i => i.stamp).length;
+    const el = document.getElementById('stampCountSub');
+    if (el) el.textContent = toFa(n) + ' مهر';
+  }).catch(() => {});
+}
+
+/* ===== Render ===== */
 async function render() {
   const loans = await db.loans.orderBy('createdAt').reverse().toArray();
   const insts = await db.installments.toArray();
@@ -979,6 +1457,102 @@ async function render() {
   else if (currentTab === 'calendar') await renderCalendar(loans, insts, today);
 }
 
+/* ===== Journey map ===== */
+function journeyPathPoint(t) {
+  const P0x = 290, P0y = 230, P1x = 170, P1y = 155, P2x = 50, P2y = 50;
+  const u = 1 - t;
+  return {
+    x: u*u*P0x + 2*u*t*P1x + t*t*P2x,
+    y: u*u*P0y + 2*u*t*P1y + t*t*P2y
+  };
+}
+function journeySubPath(tc) {
+  const P0x = 290, P0y = 230, P1x = 170, P1y = 155, P2x = 50, P2y = 50;
+  const Q1x = P0x + tc * (P1x - P0x);
+  const Q1y = P0y + tc * (P1y - P0y);
+  const end = journeyPathPoint(tc);
+  return `M ${P0x} ${P0y} Q ${Q1x} ${Q1y} ${end.x} ${end.y}`;
+}
+function renderJourneyMap(paidPercent, freedomLabel) {
+  const stations = [0, 0.25, 0.5, 0.75, 1];
+  const curT = Math.max(0, Math.min(1, paidPercent / 100));
+  const curPos = journeyPathPoint(curT);
+  const endLabel = freedomLabel || 'آزادی';
+
+  let stationsHtml = '';
+  for (const t of stations) {
+    const p = journeyPathPoint(t);
+    const passed = curT >= t;
+    const isEnd = t === 1;
+    const isStart = t === 0;
+    let r = 9;
+    let fill = passed ? 'url(#roseFill)' : '#FFFFFF';
+    let stroke = passed ? '#C46F4E' : '#2E7A6F';
+    let strokeW = passed ? 2 : 2;
+    if (isEnd) { r = 13; strokeW = 2.5; }
+    stationsHtml += `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}"
+              fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"
+              ${!passed ? 'stroke-dasharray="3 3"' : ''}/>
+    `;
+    if (isStart) {
+      stationsHtml += `<text x="${p.x.toFixed(1)}" y="${(p.y + 24).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#5E6F6A">امروز</text>`;
+    }
+    if (isEnd) {
+      stationsHtml += `<text x="${p.x.toFixed(1)}" y="${(p.y - 20).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#1B5D54">🎉 ${endLabel}</text>`;
+    }
+    if (!isStart && !isEnd) {
+      stationsHtml += `<text x="${p.x.toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${passed ? '#FFFFFF' : '#8D9B96'}">${toFa(Math.round(t*100))}٪</text>`;
+    }
+  }
+
+  return `
+    <div class="path-card">
+      <div class="path-title">نقشه‌ی سفر</div>
+      <svg class="journey-svg" viewBox="0 0 340 270" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pathGradFull" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8987A" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="pathGradProgress" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2E7A6F"/>
+            <stop offset="100%" stop-color="#E8987A"/>
+          </linearGradient>
+          <linearGradient id="roseFill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F4C4A9"/>
+            <stop offset="100%" stop-color="#C46F4E"/>
+          </linearGradient>
+          <radialGradient id="posGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E8987A" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#E8987A" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- full background path -->
+        <path d="M 290 230 Q 170 155 50 50" fill="none"
+              stroke="#D9CFC3" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 8"/>
+
+        <!-- progress path -->
+        ${curT > 0 ? `<path d="${journeySubPath(curT)}" fill="none"
+              stroke="url(#pathGradProgress)" stroke-width="7" stroke-linecap="round"/>` : ''}
+
+        <!-- stations -->
+        ${stationsHtml}
+
+        <!-- current position glow + dot -->
+        ${curT > 0 && curT < 1 ? `
+          <circle cx="${curPos.x.toFixed(1)}" cy="${curPos.y.toFixed(1)}" r="16" fill="url(#posGlow)"/>
+          <circle cx="${curPos.x.toFixed(1)}" cy="${curPos.y.toFixed(1)}" r="7"
+                  fill="#FFFFFF" stroke="#C46F4E" stroke-width="3"/>
+        ` : ''}
+      </svg>
+      <div class="freedom-pill">${endLabel}</div>
+    </div>
+  `;
+}
+
+/* ===== Today tab ===== */
 async function renderToday(loans, insts, today) {
   const heroWrap = document.getElementById('heroWrap');
   const pathWrap = document.getElementById('pathWrap');
@@ -1040,7 +1614,7 @@ async function renderToday(loans, insts, today) {
     }
   }
 
-  // HERO
+  // Hero
   if (overdueItems.length > 0) {
     const overdueTotal = overdueItems.reduce((s, it) => s + it.remaining, 0);
     heroWrap.innerHTML = `
@@ -1093,40 +1667,54 @@ async function renderToday(loans, insts, today) {
       </div>`;
   }
 
-  // RING
-  const r = 92;
-  const circ = 2 * Math.PI * r;
-  const dashOffset = circ - (paidPercent / 100) * circ;
-  pathWrap.innerHTML = `
-    <div class="path-card">
-      <div class="path-title">مسیر سبک‌شدن</div>
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 220 220">
-          <defs>
-            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F6D4C2"/>
-              <stop offset="50%" stop-color="#E8987A"/>
-              <stop offset="100%" stop-color="#C46F4E"/>
-            </linearGradient>
-          </defs>
-          <circle cx="110" cy="110" r="92" fill="none" stroke="#CBE3DD" stroke-width="16"/>
-          <circle cx="110" cy="110" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="16"
-                  stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"
-                  stroke-linecap="round" transform="rotate(-90 110 110)"/>
-          <text x="110" y="106" text-anchor="middle" class="ring-percent">${toFa(Math.round(paidPercent))}٪</text>
-          <text x="110" y="130" text-anchor="middle" class="ring-label">سبک‌تر شدی</text>
-        </svg>
-      </div>
-      <div style="display:flex;justify-content:center;gap:18px;font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;">
-        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#E8987A;"></span> پرداخت‌شده</span>
-        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#2E7A6F;"></span> مانده</span>
-      </div>
-      <div class="path-note">
-        <strong>${formatRial(totalPaid)}</strong> ریال پرداخت کردی، <strong>${formatRial(totalRemaining)}</strong> ریال مانده.
-      </div>
-    </div>`;
+  // Freedom date
+  const freedDate = computeFreedomDate(loans, insts);
+  let freedomLabel;
+  if (!freedDate) {
+    freedomLabel = 'آزادی کامل ✨';
+  } else {
+    freedomLabel = 'تا آزادی: ' + monthLabel(freedDate.substring(0, 7));
+  }
 
-  // MINI STATS
+  // Path visual (ring or map)
+  if (settings.visual === 'map') {
+    pathWrap.innerHTML = renderJourneyMap(paidPercent, freedomLabel);
+  } else {
+    const r = 92;
+    const circ = 2 * Math.PI * r;
+    const dashOffset = circ - (paidPercent / 100) * circ;
+    pathWrap.innerHTML = `
+      <div class="path-card">
+        <div class="path-title">مسیر سبک‌شدن</div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F6D4C2"/>
+                <stop offset="50%" stop-color="#E8987A"/>
+                <stop offset="100%" stop-color="#C46F4E"/>
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="92" fill="none" stroke="#CBE3DD" stroke-width="16"/>
+            <circle cx="110" cy="110" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="16"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"
+                    stroke-linecap="round" transform="rotate(-90 110 110)"/>
+            <text x="110" y="106" text-anchor="middle" class="ring-percent">${toFa(Math.round(paidPercent))}٪</text>
+            <text x="110" y="130" text-anchor="middle" class="ring-label">سبک‌تر شدی</text>
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:center;gap:18px;font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#E8987A;"></span> پرداخت‌شده</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#2E7A6F;"></span> مانده</span>
+        </div>
+        <div class="path-note">
+          <strong>${formatRial(totalPaid)}</strong> ریال پرداخت کردی، <strong>${formatRial(totalRemaining)}</strong> ریال مانده.
+        </div>
+        <div class="freedom-pill">${freedomLabel}</div>
+      </div>`;
+  }
+
+  // Mini stats
   miniWrap.innerHTML = `
     <div class="mini-stats">
       <div class="mini rose">
@@ -1143,7 +1731,7 @@ async function renderToday(loans, insts, today) {
       </div>
     </div>`;
 
-  // FULL STATS (17 items, همیشه نمایان)
+  // Full stats
   const totalPrincipal = loans.reduce((s, l) => s + l.total, 0);
   const totalFee = loans.reduce((s, l) => s + (l.fee || 0), 0);
   const totalNetReceived = totalPrincipal - totalFee;
@@ -1194,6 +1782,7 @@ async function renderToday(loans, insts, today) {
     </div>`;
 }
 
+/* ===== Loans tab ===== */
 async function renderLoans(loans, insts, today) {
   const overdueCount = loans.filter(l => loanHasOverdue(l, insts, today)).length;
   const chip = document.getElementById('filterChip');
@@ -1299,9 +1888,10 @@ async function renderLoans(loans, insts, today) {
                   const penaltyHtml = (i.penalty && i.penalty > 0)
                     ? `<span style="color:var(--danger);font-weight:800;">${formatRial(i.penalty)}</span>`
                     : '—';
+                  const stampHtml = i.stamp ? `<span class="stamp-mini">${i.stamp}</span>` : '';
 
                   return `<tr class="${rowClass}">
-                    <td>${toFa(i.number)}</td>
+                    <td>${toFa(i.number)}${stampHtml}</td>
                     <td>${i.dueDate}</td>
                     <td style="font-size:10px;">${daysText}</td>
                     <td>${formatRial(i.amount)}</td>
@@ -1446,6 +2036,7 @@ function showCalDay(dateStr) {
   el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+/* ===== Add / Delete loan ===== */
 async function addLoan() {
   const name = document.getElementById('name').value.trim();
   const total = parseFormattedNumber(document.getElementById('total').value);
@@ -1469,6 +2060,8 @@ async function addLoan() {
   await db.installments.bulkAdd(installments);
   ['name','total','rate','count','fee','startDate','firstDate'].forEach(id => document.getElementById(id).value = '');
   closeAddLoan();
+  playPaySound();
+  vibrate(20);
   showToast('وام جدید ثبت شد 🌿');
   render();
 }
@@ -1481,6 +2074,7 @@ async function deleteLoan(id) {
   render();
 }
 
+/* ===== Payments ===== */
 function syncPayAmount() {
   const chk = document.getElementById('hasPenalty');
   const penalty = chk.checked ? parseFormattedNumber(document.getElementById('penaltyAmount').value) : 0;
@@ -1555,6 +2149,11 @@ async function confirmPay() {
   if (idx >= 0) insts[idx] = inst;
   const chain = computeRemainingChain(insts);
   inst.status = computeStatus(inst, chain[inst.id]);
+  const wasPaid = chain[inst.id].remaining <= 0;
+  // Assign stamp
+  if (wasPaid && !inst.stamp) {
+    inst.stamp = STAMPS[Math.floor(Math.random() * STAMPS.length)];
+  }
   await db.installments.put(inst);
   for (const other of insts) {
     if (other.id === inst.id) continue;
@@ -1562,7 +2161,9 @@ async function confirmPay() {
     if (other.status !== ns) { other.status = ns; await db.installments.put(other); }
   }
   closePayModal();
-  showToast(chain[inst.id].remaining <= 0 ? 'یک قدم سبک‌تر شدی ✨' : 'پرداخت ثبت شد 💚');
+  playPaySound();
+  vibrate(wasPaid ? 40 : 20);
+  showToast(wasPaid ? 'یک قدم سبک‌تر شدی ✨' : 'پرداخت ثبت شد 💚');
   render();
 }
 
@@ -1603,6 +2204,43 @@ async function deletePayment(instId, paymentIndex) {
   showPayments(instId);
 }
 
+/* ===== Stamps modal ===== */
+async function showStamps() {
+  const insts = await db.installments.toArray();
+  const loans = await db.loans.toArray();
+  const stamped = insts.filter(i => i.stamp).sort((a, b) => {
+    const da = a.payments && a.payments.length ? a.payments[a.payments.length-1].date : a.dueDate;
+    const db_ = b.payments && b.payments.length ? b.payments[b.payments.length-1].date : b.dueDate;
+    return compareJalaliDate(db_, da);
+  });
+  const el = document.getElementById('stampsList');
+  if (stamped.length === 0) {
+    el.innerHTML = '<div class="empty-state"><span class="emoji">🎖️</span>هنوز مهری نگرفتی؛ اولین قسط کامل پرداخت‌شده، اولین مهرته</div>';
+  } else {
+    el.innerHTML = `
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:44px;font-weight:900;color:var(--rose-deep);line-height:1;">${toFa(stamped.length)}</div>
+        <div style="font-size:12px;color:var(--ink-soft);font-weight:700;margin-top:4px;">مهر پرداخت</div>
+      </div>
+      <div class="stamp-grid">
+        ${stamped.map(s => {
+          const loan = loans.find(l => l.id === s.loanId);
+          const d = s.payments && s.payments.length ? s.payments[s.payments.length-1].date : s.dueDate;
+          return `<div class="stamp-item">
+            <div class="stamp-big">${s.stamp}</div>
+            <div class="stamp-info">
+              <div class="stamp-name">${loan ? loan.name : 'وام'} — قسط ${toFa(s.number)}</div>
+              <div class="stamp-date">${d}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+  document.getElementById('stampsModal').classList.add('open');
+}
+function closeStampsModal() { document.getElementById('stampsModal').classList.remove('open'); }
+
+/* ===== Backup / Restore / Excel ===== */
 async function exportBackup() {
   const loans = await db.loans.toArray();
   const installments = await db.installments.toArray();
@@ -1714,9 +2352,10 @@ document.querySelectorAll('.modal-backdrop').forEach(bd => {
   bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
 });
 
+/* ===== Init ===== */
 render();
+updateMoreTabUI();
 
-// Splash: بعد از اولین رندر، ۱.۵ ثانیه نگه‌داری، سپس نرم محو می‌شود
 setTimeout(() => {
   const sp = document.getElementById('splash');
   if (sp) {
@@ -1724,6 +2363,8 @@ setTimeout(() => {
     setTimeout(() => { sp.style.display = 'none'; }, 600);
   }
 }, 1500);
+
+setTimeout(() => { checkReminders(); }, 3500);
 </script>
 
 <script>
