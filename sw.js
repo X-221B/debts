@@ -1,4 +1,4 @@
-const CACHE = 'debt-vault-v11';
+const CACHE = 'debt-vault-v12';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
