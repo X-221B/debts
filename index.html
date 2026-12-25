@@ -18,18 +18,13 @@ body{
   background-attachment:fixed;
   color:#F3EFE8;
   font-family:Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;
-  line-height:1.6;
-  font-variant-numeric:tabular-nums;
-  -webkit-font-smoothing:antialiased;
-  -webkit-text-size-adjust:100%;
+  line-height:1.6;font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
   padding-bottom:120px;
 }
 .hidden{display:none!important}
 .screen{min-height:100vh}
-.vault-card{
-  max-width:420px;margin:0 auto;padding:32px 20px;min-height:100vh;
-  display:flex;flex-direction:column;justify-content:center;gap:12px;
-}
+.vault-card{max-width:420px;margin:0 auto;padding:32px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .brand{font-size:30px;font-weight:900;letter-spacing:-.5px;color:#E8A48A}
 .brand-small{font-size:15px;font-weight:900;color:#E8A48A;letter-spacing:-.3px}
 .muted{color:#9FB2AC}
@@ -41,7 +36,8 @@ input,select{
   color:#F3EFE8;font:inherit;font-size:15px;outline:none;
   font-variant-numeric:tabular-nums;
 }
-input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
+input:focus,select:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
+input[readonly]{cursor:pointer}
 .btn{
   font:inherit;font-size:13px;font-weight:800;padding:12px 16px;
   border-radius:12px;border:1px solid transparent;cursor:pointer;
@@ -55,10 +51,7 @@ input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
 .btn.tiny{padding:7px 10px;font-size:11.5px;border-radius:10px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
-.topbar{
-  max-width:720px;margin:0 auto;padding:18px 16px 8px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-}
+.topbar{max-width:720px;margin:0 auto;padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top-actions{display:flex;gap:8px}
 .icon-btn{
   background:rgba(16,42,40,.5);border:1px solid rgba(232,164,138,.22);
@@ -91,10 +84,7 @@ input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
 .hero.danger{border-color:rgba(224,122,106,.4);background:linear-gradient(180deg, rgba(58,29,26,.6), rgba(42,25,23,.7))}
 .hero.danger .hero-label,.hero.danger .hero-amount{color:#E07A6A}
 
-.row{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:10px 0;border-bottom:1px dashed rgba(232,164,138,.14);
-}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(232,164,138,.14)}
 .row:last-child{border-bottom:0}
 .row-title{font-size:13px;font-weight:800;color:#F3EFE8}
 .row-main{flex:1;min-width:0}
@@ -121,20 +111,13 @@ input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
 }
 .stats-full-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:560px){.stats-full-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sf{
-  background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.12);
-  border-radius:10px;padding:9px 8px;text-align:center;min-width:0;
-}
+.sf{background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.12);border-radius:10px;padding:9px 8px;text-align:center;min-width:0}
 .sf-label{font-size:10px;color:#9FB2AC;font-weight:700;line-height:1.4;min-height:26px;display:flex;align-items:center;justify-content:center}
 .sf-value{font-size:13px;font-weight:900;color:#F3EFE8;line-height:1.3;word-break:break-word}
-.sf.rose{background:rgba(232,164,138,.10);border-color:rgba(232,164,138,.25)}
-.sf.rose .sf-value{color:#E8A48A}
-.sf.jade{background:rgba(46,122,111,.10);border-color:rgba(111,209,192,.22)}
-.sf.jade .sf-value{color:#6FD1C0}
-.sf.danger{background:rgba(224,122,106,.10);border-color:rgba(224,122,106,.28)}
-.sf.danger .sf-value{color:#E07A6A}
-.sf.warning{background:rgba(231,179,107,.10);border-color:rgba(231,179,107,.25)}
-.sf.warning .sf-value{color:#E7B36B}
+.sf.rose{background:rgba(232,164,138,.10);border-color:rgba(232,164,138,.25)}.sf.rose .sf-value{color:#E8A48A}
+.sf.jade{background:rgba(46,122,111,.10);border-color:rgba(111,209,192,.22)}.sf.jade .sf-value{color:#6FD1C0}
+.sf.danger{background:rgba(224,122,106,.10);border-color:rgba(224,122,106,.28)}.sf.danger .sf-value{color:#E07A6A}
+.sf.warning{background:rgba(231,179,107,.10);border-color:rgba(231,179,107,.25)}.sf.warning .sf-value{color:#E7B36B}
 
 .ring-wrap{display:flex;justify-content:center;margin:6px 0 10px}
 .ring{width:200px;height:200px}
@@ -142,13 +125,20 @@ input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
 .ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:16;stroke-linecap:round}
 .ring-text{fill:#F3EFE8;font-size:32px;font-weight:900;font-family:Tahoma,sans-serif}
 .ring-lbl{fill:#9FB2AC;font-size:10px;font-weight:700;font-family:Tahoma,sans-serif}
-.pill{
-  display:inline-block;background:rgba(23,59,56,.8);border:1px solid rgba(232,164,138,.22);
-  color:#E8A48A;padding:5px 12px;border-radius:999px;
-  font-size:11.5px;font-weight:800;margin-top:8px;
-}
+.pill{display:inline-block;background:rgba(23,59,56,.8);border:1px solid rgba(232,164,138,.22);color:#E8A48A;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;margin-top:8px}
 .path-note{font-size:12.5px;color:#9FB2AC;text-align:center;margin-top:6px}
 .path-note strong{color:#E8A48A;font-weight:900}
+
+.strategy-name{font-size:16px;font-weight:900;color:#E8A48A;margin:4px 0}
+.strategy-reason{font-size:11.5px;color:#9FB2AC;font-weight:600}
+
+.slider{width:100%;height:6px;-webkit-appearance:none;appearance:none;background:#173B38;border-radius:999px;outline:none;margin:10px 0;padding:0;border:none}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;background:#E8A48A;border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(232,164,138,.4)}
+.slider::-moz-range-thumb{width:22px;height:22px;background:#E8A48A;border-radius:50%;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(232,164,138,.4)}
+.sim-value{font-size:16px;font-weight:900;color:#E8A48A;text-align:center;margin:6px 0}
+.sim-result{font-size:12.5px;color:#D8CFC4;text-align:center;line-height:1.9;margin-top:6px}
+.sim-result strong{color:#6FD1C0;font-weight:900}
+.sim-new{color:#6FD1C0;font-weight:800}
 
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
 .section-head h2{margin:0;font-size:16px;font-weight:900;color:#F3EFE8}
@@ -159,17 +149,11 @@ input:focus{border-color:#E8A48A;box-shadow:0 0 0 3px rgba(232,164,138,.12)}
   padding:16px;margin-bottom:12px;position:relative;overflow:hidden;
   box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
 }
-.loan-card::before{
-  content:'';position:absolute;top:0;right:0;width:3px;height:100%;
-  background:linear-gradient(180deg,#E8A48A,#6FD1C0);
-}
+.loan-card::before{content:'';position:absolute;top:0;right:0;width:3px;height:100%;background:linear-gradient(180deg,#E8A48A,#6FD1C0)}
 .loan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;padding-right:8px}
 .loan-name{font-size:15px;font-weight:900;color:#F3EFE8;line-height:1.35}
 .loan-total{font-size:12px;font-weight:700;color:#9FB2AC;margin-top:2px}
-.loan-badge{
-  background:rgba(232,164,138,.15);color:#E8A48A;border:1px solid rgba(232,164,138,.25);
-  padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;flex-shrink:0;
-}
+.loan-badge{background:rgba(232,164,138,.15);color:#E8A48A;border:1px solid rgba(232,164,138,.25);padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
 .loan-badge.settled{background:rgba(111,209,192,.15);color:#6FD1C0;border-color:rgba(111,209,192,.28)}
 .loan-badge.overdue{background:rgba(224,122,106,.15);color:#E07A6A;border-color:rgba(224,122,106,.3)}
 .loan-progress-wrap{margin-top:10px;padding-right:8px}
@@ -196,18 +180,9 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
 .badge.partial{background:rgba(231,179,107,.15);color:#E7B36B}
 .badge.pending{background:rgba(111,209,192,.15);color:#6FD1C0}
 .badge.overdue{background:rgba(224,122,106,.18);color:#E07A6A}
-.pay-btn-small{
-  background:linear-gradient(135deg,#F0B49A,#D2795A);color:#1A0F0B;
-  border:none;border-radius:8px;padding:5px 10px;
-  font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;touch-action:manipulation;
-  box-shadow:0 2px 8px rgba(232,164,138,.28);
-}
+.pay-btn-small{background:linear-gradient(135deg,#F0B49A,#D2795A);color:#1A0F0B;border:none;border-radius:8px;padding:5px 10px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(232,164,138,.28)}
 .pay-btn-small:active{transform:scale(.94)}
-.payments-link{
-  background:rgba(23,59,56,.8);color:#6FD1C0;
-  border:1px solid rgba(111,209,192,.25);padding:3px 9px;border-radius:999px;
-  font:inherit;font-size:10px;font-weight:800;cursor:pointer;
-}
+.payments-link{background:rgba(23,59,56,.8);color:#6FD1C0;border:1px solid rgba(111,209,192,.25);padding:3px 9px;border-radius:999px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
 .scroll-hint{text-align:center;font-size:10px;color:#9FB2AC;margin-top:8px;font-style:italic}
 
 .filter-chip{
@@ -215,29 +190,15 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
   background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.22);
   border-radius:999px;padding:6px 12px;margin-bottom:12px;
   font:inherit;font-size:11.5px;font-weight:800;color:#D8CFC4;cursor:pointer;
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .filter-chip.active{background:#E07A6A;color:#1A0F0B;border-color:#E07A6A}
 
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed rgba(232,164,138,.14);gap:8px}
 .cal-title{font-size:14px;font-weight:900;color:#E8A48A}
-.cal-head,.cal-grid{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:4px;
-  width:100%;
-  direction:rtl;
-}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;direction:rtl}
 .cal-head div{text-align:center;font-size:10.5px;color:#9FB2AC;font-weight:800;padding:4px 0;min-width:0}
-.cal-cell{
-  aspect-ratio:1 / 1;
-  width:100%;min-width:0;
-  border-radius:10px;border:1px solid rgba(232,164,138,.12);
-  background:#0E2422;display:flex;align-items:center;justify-content:center;
-  position:relative;font-size:12px;font-weight:700;cursor:pointer;color:#D8CFC4;
-  padding:0;
-}
+.cal-cell{aspect-ratio:1/1;width:100%;min-width:0;border-radius:10px;border:1px solid rgba(232,164,138,.12);background:#0E2422;display:flex;align-items:center;justify-content:center;position:relative;font-size:12px;font-weight:700;cursor:pointer;color:#D8CFC4;padding:0}
 .cal-cell.empty{visibility:hidden;cursor:default}
 .cal-cell.today{border-color:#E8A48A;color:#E8A48A;font-weight:900}
 .cal-cell.due{border-color:#E8A48A;background:rgba(232,164,138,.10)}
@@ -249,81 +210,32 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
 .legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:10.5px;color:#9FB2AC;font-weight:700}
 .legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:4px}
 
-.row-btn{
-  width:100%;text-align:right;background:rgba(16,42,40,.6);
-  border:1px solid rgba(232,164,138,.14);color:#F3EFE8;
-  border-radius:12px;padding:12px 14px;font:inherit;font-size:13px;
-  font-weight:800;cursor:pointer;margin-bottom:8px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
+.row-btn{width:100%;text-align:right;background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.14);color:#F3EFE8;border-radius:12px;padding:12px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .row-btn:active{transform:scale(.98)}
 .row-btn.danger{color:#E07A6A}
 .row-btn .arrow{color:#9FB2AC;font-size:16px}
 .row-btn .sub{font-size:11px;color:#9FB2AC;font-weight:500;margin-top:2px}
 
-.seg{display:inline-flex;background:#173B38;border-radius:999px;padding:3px;border:1px solid rgba(232,164,138,.14)}
-.seg-btn{padding:5px 12px;border-radius:999px;border:none;background:none;font:inherit;font-size:11.5px;font-weight:800;color:#9FB2AC;cursor:pointer}
+.seg{display:inline-flex;background:#173B38;border-radius:999px;padding:3px;border:1px solid rgba(232,164,138,.14);width:100%}
+.seg-btn{padding:7px 12px;border-radius:999px;border:none;background:none;font:inherit;font-size:11.5px;font-weight:800;color:#9FB2AC;cursor:pointer;flex:1}
 .seg-btn.active{background:linear-gradient(135deg,#F0B49A,#D2795A);color:#1A0F0B}
-.toggle{
-  position:relative;width:44px;height:24px;background:#173B38;border:1px solid rgba(232,164,138,.2);
-  border-radius:999px;cursor:pointer;flex-shrink:0;transition:all .22s;
-}
+.toggle{position:relative;width:44px;height:24px;background:#173B38;border:1px solid rgba(232,164,138,.2);border-radius:999px;cursor:pointer;flex-shrink:0;transition:all .22s}
 .toggle.on{background:#2E7A6F;border-color:#6FD1C0}
-.toggle .knob{
-  position:absolute;top:2px;left:2px;width:18px;height:18px;background:#F3EFE8;border-radius:50%;
-  transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.3);
-}
+.toggle .knob{position:absolute;top:2px;left:2px;width:18px;height:18px;background:#F3EFE8;border-radius:50%;transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .toggle.on .knob{transform:translateX(20px)}
 
-.fab{
-  position:fixed;left:18px;bottom:96px;width:54px;height:54px;
-  border-radius:18px;border:none;background:linear-gradient(135deg,#F0B49A,#D2795A);
-  color:#1A0F0B;font-size:28px;font-weight:300;cursor:pointer;z-index:44;
-  box-shadow:0 8px 24px rgba(232,164,138,.4), 0 1px 0 rgba(255,255,255,.4) inset;
-  display:flex;align-items:center;justify-content:center;
-}
+.fab{position:fixed;left:18px;bottom:96px;width:54px;height:54px;border-radius:18px;border:none;background:linear-gradient(135deg,#F0B49A,#D2795A);color:#1A0F0B;font-size:28px;font-weight:300;cursor:pointer;z-index:44;box-shadow:0 8px 24px rgba(232,164,138,.4), 0 1px 0 rgba(255,255,255,.4) inset;display:flex;align-items:center;justify-content:center}
 .fab:active{transform:scale(.92)}
 
-.tabbar{
-  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));
-  left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:4px;padding:6px;
-  border-radius:999px;
-  background:rgba(16,42,40,.55);
-  backdrop-filter:blur(26px) saturate(180%);
-  -webkit-backdrop-filter:blur(26px) saturate(180%);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.14) inset,
-    0 -1px 0 rgba(0,0,0,.20) inset,
-    0 12px 40px rgba(0,0,0,.5),
-    0 2px 10px rgba(0,0,0,.3);
-  z-index:45;
-  max-width:calc(100vw - 24px);
-}
-.tab{
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:8px 16px;border-radius:999px;background:transparent;border:none;
-  color:rgba(243,239,232,.55);font:inherit;font-size:10px;font-weight:700;
-  cursor:pointer;touch-action:manipulation;transition:all .25s ease;
-}
+.tabbar{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(16,42,40,.55);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(0,0,0,.20) inset,0 12px 40px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.3);z-index:45;max-width:calc(100vw - 24px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;border-radius:999px;background:transparent;border:none;color:rgba(243,239,232,.55);font:inherit;font-size:10px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:all .25s ease}
 .tab .tab-icon{font-size:17px;line-height:1;opacity:.75;transition:all .25s ease}
 .tab.active{color:#E8A48A;background:rgba(232,164,138,.14)}
 .tab.active .tab-icon{opacity:1;transform:scale(1.1)}
 
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:none;align-items:flex-end;justify-content:center;z-index:100;
-}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .modal-backdrop.open{display:flex}
-.modal{
-  width:100%;max-width:520px;max-height:92vh;overflow:auto;
-  background:linear-gradient(180deg, rgba(20,52,49,.98), rgba(16,42,40,.98));
-  border:1px solid rgba(232,164,138,.2);border-bottom:none;
-  border-radius:24px 24px 0 0;padding:18px 18px 24px;
-  animation:slideUp .3s cubic-bezier(.4,0,.2,1);
-}
+.modal{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:linear-gradient(180deg, rgba(20,52,49,.98), rgba(16,42,40,.98));border:1px solid rgba(232,164,138,.2);border-bottom:none;border-radius:24px 24px 0 0;padding:18px 18px 24px;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .modal-head h3{margin:0;font-size:16px;font-weight:900;color:#E8A48A}
@@ -331,15 +243,14 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
 .x:active{transform:scale(.9)}
 .form-grid{display:grid;gap:10px}
 @media(min-width:560px){.form-grid{grid-template-columns:1fr 1fr}}
-.field{display:flex;flex-direction:column;gap:5px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field label{font-size:11.5px;color:#9FB2AC;font-weight:700;padding-right:2px}
+.dp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.dp-grid select{font-size:14px;padding:10px 8px}
 .modal-actions{display:flex;gap:8px;margin-top:14px}
 .modal-actions .btn{flex:1}
 
-.pay-info{
-  background:rgba(23,59,56,.8);border:1px solid rgba(111,209,192,.22);
-  border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.85;margin-bottom:12px;color:#D8CFC4;
-}
+.pay-info{background:rgba(23,59,56,.8);border:1px solid rgba(111,209,192,.22);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.85;margin-bottom:12px;color:#D8CFC4}
 .pay-info strong{color:#6FD1C0;font-weight:900}
 .check-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(231,179,107,.08);border:1px solid rgba(231,179,107,.25);border-radius:10px;margin-bottom:10px;cursor:pointer}
 .check-row input{width:18px;height:18px;margin:0;accent-color:#E7B36B;flex-shrink:0}
@@ -347,11 +258,7 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
 .penalty-field{display:none;margin-bottom:10px}
 .penalty-field.open{display:block}
 .quick-btns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.quick-btn{
-  background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.2);
-  border-radius:999px;padding:5px 12px;font:inherit;font-size:11px;font-weight:700;
-  color:#D8CFC4;cursor:pointer;
-}
+.quick-btn{background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.2);border-radius:999px;padding:5px 12px;font:inherit;font-size:11px;font-weight:700;color:#D8CFC4;cursor:pointer}
 .quick-btn:active{transform:scale(.95)}
 
 .payment-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(16,42,40,.6);border:1px solid rgba(232,164,138,.14);border-radius:12px;margin-bottom:8px;gap:10px}
@@ -367,15 +274,7 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
 .stamp-name{font-size:11.5px;font-weight:800;color:#F3EFE8;line-height:1.35}
 .stamp-date{font-size:10.5px;color:#9FB2AC;margin-top:2px}
 
-.toast{
-  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);
-  background:rgba(23,59,56,.95);border:1px solid rgba(232,164,138,.25);
-  color:#F3EFE8;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:800;
-  box-shadow:0 12px 32px rgba(0,0,0,.5);
-  opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);background:rgba(23,59,56,.95);border:1px solid rgba(232,164,138,.25);color:#F3EFE8;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .empty{text-align:center;padding:28px 12px}
 .msg{font-size:12px;color:#E07A6A;min-height:18px;text-align:center}
@@ -417,16 +316,13 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
       <button class="icon-btn" onclick="lockNow()">قفل</button>
     </div>
   </header>
-
   <div class="app">
     <main id="view-today" class="view"></main>
     <main id="view-loans" class="view hidden"></main>
     <main id="view-calendar" class="view hidden"></main>
     <main id="view-more" class="view hidden"></main>
   </div>
-
   <button class="fab" onclick="openAddLoan()" aria-label="وام جدید">+</button>
-
   <nav class="tabbar">
     <button class="tab active" data-tab="today" onclick="switchTab('today')"><span class="tab-icon">◉</span><span>امروز</span></button>
     <button class="tab" data-tab="loans" onclick="switchTab('loans')"><span class="tab-icon">▤</span><span>وام‌ها</span></button>
@@ -445,8 +341,8 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
       <div class="field"><label>درصد سود سالانه</label><input id="lrate" inputmode="decimal" placeholder="23"></div>
       <div class="field"><label>تعداد اقساط</label><input id="lcount" inputmode="numeric" placeholder="12"></div>
       <div class="field"><label>کارمزد (ریال)</label><input id="lfee" inputmode="numeric" placeholder="18,250,000" oninput="fmtInput(this)"></div>
-      <div class="field"><label>تاریخ دریافت وام</label><input id="lstart" placeholder="1405/07/10"></div>
-      <div class="field"><label>تاریخ اولین قسط</label><input id="lfirst" placeholder="1405/08/10"></div>
+      <div class="field"><label>تاریخ دریافت وام</label><input id="lstart" readonly onclick="openDatePicker('lstart')" placeholder="انتخاب تاریخ"></div>
+      <div class="field"><label>تاریخ اولین قسط</label><input id="lfirst" readonly onclick="openDatePicker('lfirst')" placeholder="انتخاب تاریخ"></div>
     </div>
     <div class="modal-actions">
       <button class="btn primary" onclick="addLoan()">ثبت وام</button>
@@ -460,19 +356,16 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
   <div class="modal">
     <div class="modal-head"><h3>ثبت پرداخت</h3><button class="x" onclick="closeModal('payModal')">×</button></div>
     <div class="pay-info" id="payInfo"></div>
-
     <label class="check-row">
       <input type="checkbox" id="hasPenalty" onchange="togglePenaltyField()">
       <span>قسط دیرکرد و جریمه دارد</span>
     </label>
-
     <div class="penalty-field" id="penaltyField">
       <div class="field">
         <label>مبلغ جریمه (ریال)</label>
         <input id="penaltyAmount" inputmode="numeric" placeholder="0" oninput="fmtInput(this);syncPayAmount()">
       </div>
     </div>
-
     <div class="field">
       <label>مبلغ پرداختی (ریال)</label>
       <input id="payAmount" inputmode="numeric" oninput="fmtInput(this)">
@@ -481,20 +374,39 @@ tr.overdue td:first-child{border-right:3px solid #E07A6A}
         <button class="quick-btn" onclick="setPayAmount('half')">نصف</button>
       </div>
     </div>
-
     <div class="field" style="margin-top:12px">
       <label>تاریخ پرداخت</label>
-      <input id="payDate" placeholder="1405/07/10">
+      <input id="payDate" readonly onclick="openDatePicker('payDate')" placeholder="انتخاب تاریخ">
       <div class="quick-btns">
         <button class="quick-btn" onclick="setPayDate(0)">امروز</button>
         <button class="quick-btn" onclick="setPayDate(-1)">دیروز</button>
         <button class="quick-btn" onclick="setPayDate(-2)">پریروز</button>
       </div>
     </div>
-
     <div class="modal-actions">
       <button class="btn primary" onclick="confirmPay()">✓ ثبت پرداخت</button>
       <button class="btn ghost" onclick="closeModal('payModal')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Date picker -->
+<div class="modal-backdrop" id="datePickerModal">
+  <div class="modal">
+    <div class="modal-head"><h3>انتخاب تاریخ</h3><button class="x" onclick="closeModal('datePickerModal')">×</button></div>
+    <div class="dp-grid">
+      <div class="field"><label>سال</label><select id="dpYear"></select></div>
+      <div class="field"><label>ماه</label><select id="dpMonth"></select></div>
+      <div class="field"><label>روز</label><select id="dpDay"></select></div>
+    </div>
+    <div class="quick-btns" style="justify-content:center;margin-bottom:10px">
+      <button class="quick-btn" onclick="dpToday()">امروز</button>
+      <button class="quick-btn" onclick="dpTomorrow()">فردا</button>
+      <button class="quick-btn" onclick="dpNextMonth()">ماه بعد</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="confirmDatePicker()">تأیید</button>
+      <button class="btn ghost" onclick="closeModal('datePickerModal')">انصراف</button>
     </div>
   </div>
 </div>
@@ -640,7 +552,7 @@ function formatRialRaw(n) { return Number(n || 0).toLocaleString('fa-IR'); }
 
 /* ===== Prefs ===== */
 const PREFS_KEY = 'debt_prefs_v1';
-const defaultPrefs = { sound: true, vibration: true, reminders: false, visual: 'ring' };
+const defaultPrefs = { sound: true, vibration: true, reminders: false, visual: 'ring', strategy: 'avalanche' };
 let prefs = { ...defaultPrefs };
 function loadPrefs() {
   try { prefs = { ...defaultPrefs, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') }; }
@@ -663,6 +575,8 @@ let confirmCb = null;
 let currentPay = null, baseRemaining = 0;
 let filterOverdue = false;
 let calYear = null, calMonth = null, calByDate = {}, calTodayStr = '';
+let datePickerTarget = null;
+let simulatorExtra = 0;
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -680,13 +594,7 @@ function unb64(s) {
 }
 async function deriveKey(pin, salt, iter) {
   const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' },
-    base,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
 async function encryptState(obj, key) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -704,8 +612,7 @@ function emptyState() { return { loans: [], installments: [] }; }
 async function saveState() {
   if (!vaultKey || !state || !vaultMeta) return;
   const e = await encryptState(state, vaultKey);
-  vaultMeta.iv = e.iv;
-  vaultMeta.ct = e.ct;
+  vaultMeta.iv = e.iv; vaultMeta.ct = e.ct;
   localStorage.setItem(VAULT_KEY, JSON.stringify(vaultMeta));
 }
 function showScreen(name) {
@@ -744,17 +651,10 @@ async function setupVault() {
     const e = await encryptState(st, key);
     vaultMeta = { v: 1, iter, salt: b64(salt), iv: e.iv, ct: e.ct };
     localStorage.setItem(VAULT_KEY, JSON.stringify(vaultMeta));
-    vaultKey = key;
-    state = st;
-    locked = false;
-    $('pin1').value = '';
-    $('pin2').value = '';
-    showScreen('app');
-    render();
-    checkReminders();
-  } catch {
-    $('setupMsg').textContent = 'خطا در ساخت خزانه';
-  }
+    vaultKey = key; state = st; locked = false;
+    $('pin1').value = ''; $('pin2').value = '';
+    showScreen('app'); render(); checkReminders();
+  } catch { $('setupMsg').textContent = 'خطا در ساخت خزانه'; }
   setBusy(false);
 }
 async function unlockVault() {
@@ -767,29 +667,18 @@ async function unlockVault() {
     const salt = unb64(vaultMeta.salt);
     const key = await deriveKey(pin, salt, vaultMeta.iter || 200000);
     const st = await decryptState(vaultMeta, key);
-    vaultKey = key;
-    state = st;
+    vaultKey = key; state = st;
     if (!state.loans) state.loans = [];
     if (!state.installments) state.installments = [];
-    locked = false;
-    $('pinUnlock').value = '';
-    showScreen('app');
-    render();
-    checkReminders();
-  } catch {
-    $('lockMsg').textContent = 'رمز نادرست است';
-  }
+    locked = false; $('pinUnlock').value = '';
+    showScreen('app'); render(); checkReminders();
+  } catch { $('lockMsg').textContent = 'رمز نادرست است'; }
   setBusy(false);
 }
 function lockVault() {
-  vaultKey = null;
-  state = null;
-  locked = true;
-  privacy = false;
+  vaultKey = null; state = null; locked = true; privacy = false;
   document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-  showScreen('lock');
-  $('pinUnlock').value = '';
-  $('lockMsg').textContent = '';
+  showScreen('lock'); $('pinUnlock').value = ''; $('lockMsg').textContent = '';
 }
 function lockNow() { lockVault(); }
 
@@ -814,14 +703,66 @@ function doConfirm() {
   closeModal('confirmModal');
   if (cb) cb();
 }
-function togglePrivacy() {
-  privacy = !privacy;
-  render();
-}
+function togglePrivacy() { privacy = !privacy; render(); }
 function switchTab(tab) {
   currentTab = tab;
   if (tab === 'more') updateMoreUI();
   render();
+}
+
+/* ===== Date Picker ===== */
+function openDatePicker(inputId) {
+  datePickerTarget = inputId;
+  const input = $(inputId);
+  const cur = parseJ(input.value) || todayJalali();
+  const ySel = $('dpYear'), mSel = $('dpMonth');
+  const currentYear = todayJalali().y;
+  let yHtml = '';
+  for (let y = currentYear - 5; y <= currentYear + 15; y++) {
+    yHtml += `<option value="${y}" ${y === cur.y ? 'selected' : ''}>${toFa(y)}</option>`;
+  }
+  ySel.innerHTML = yHtml;
+  mSel.innerHTML = J_MONTHS.map((n, i) => `<option value="${i+1}" ${(i+1) === cur.m ? 'selected' : ''}>${n}</option>`).join('');
+  updateDpDays(cur.y, cur.m, cur.d);
+  openModal('datePickerModal');
+}
+function updateDpDays(y, m, sel) {
+  const days = monthLen(y, m);
+  const d = Math.min(sel || 1, days);
+  let html = '';
+  for (let i = 1; i <= days; i++) html += `<option value="${i}" ${i === d ? 'selected' : ''}>${toFa(i)}</option>`;
+  $('dpDay').innerHTML = html;
+}
+function onDpChange() {
+  const y = +$('dpYear').value, m = +$('dpMonth').value, d = +$('dpDay').value;
+  updateDpDays(y, m, d);
+}
+function dpSet(y, m, d) {
+  const currentYear = todayJalali().y;
+  if (y > currentYear + 15) y = currentYear + 15;
+  if (y < currentYear - 5) y = currentYear - 5;
+  const yOpt = Array.from($('dpYear').options).find(o => +o.value === y);
+  if (yOpt) $('dpYear').value = y;
+  $('dpMonth').value = m;
+  updateDpDays(y, m, d);
+}
+function dpToday() { const t = todayJalali(); dpSet(t.y, t.m, t.d); }
+function dpTomorrow() {
+  const t = todayJalali();
+  const g = toGregorian(t.y, t.m, t.d);
+  const nd = new Date(g.gy, g.gm - 1, g.gd + 1);
+  const j = toJalaali(nd.getFullYear(), nd.getMonth() + 1, nd.getDate());
+  dpSet(j.jy, j.jm, j.jd);
+}
+function dpNextMonth() {
+  const t = todayJalali();
+  const nm = addMonths(t, 1);
+  dpSet(nm.y, nm.m, nm.d);
+}
+function confirmDatePicker() {
+  const y = +$('dpYear').value, m = +$('dpMonth').value, d = +$('dpDay').value;
+  if (datePickerTarget) $(datePickerTarget).value = toJStr({ y, m, d });
+  closeModal('datePickerModal');
 }
 
 /* ===== Sound & Vibration ===== */
@@ -840,26 +781,22 @@ function playPaySound() {
   if (!ctx) return;
   try {
     const t = ctx.currentTime;
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const g1 = ctx.createGain();
-    const g2 = ctx.createGain();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(1046, t);
-    osc1.frequency.exponentialRampToValueAtTime(1318, t + 0.08);
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(523, t);
-    osc2.frequency.exponentialRampToValueAtTime(659, t + 0.08);
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    const g1 = ctx.createGain(), g2 = ctx.createGain();
+    o1.type = 'sine'; o1.frequency.setValueAtTime(1046, t);
+    o1.frequency.exponentialRampToValueAtTime(1318, t + 0.08);
+    o2.type = 'triangle'; o2.frequency.setValueAtTime(523, t);
+    o2.frequency.exponentialRampToValueAtTime(659, t + 0.08);
     g1.gain.setValueAtTime(0.0001, t);
     g1.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
     g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
     g2.gain.setValueAtTime(0.0001, t);
     g2.gain.exponentialRampToValueAtTime(0.055, t + 0.01);
     g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-    osc1.connect(g1); g1.connect(ctx.destination);
-    osc2.connect(g2); g2.connect(ctx.destination);
-    osc1.start(t); osc1.stop(t + 0.6);
-    osc2.start(t); osc2.stop(t + 0.4);
+    o1.connect(g1); g1.connect(ctx.destination);
+    o2.connect(g2); g2.connect(ctx.destination);
+    o1.start(t); o1.stop(t + 0.6);
+    o2.start(t); o2.stop(t + 0.4);
   } catch {}
 }
 function vibrate(pattern) {
@@ -941,6 +878,113 @@ function computeFreedomDate() {
   }
   return lastDate;
 }
+function computeTotalRemaining() {
+  let total = 0;
+  for (const loan of state.loans) {
+    const insts = state.installments.filter(i => i.loanId === loan.id);
+    const chain = computeChain(insts);
+    for (const i of insts) {
+      const c = chain[i.id];
+      if (c) total += c.remaining;
+    }
+  }
+  return total;
+}
+
+/* ===== Strategy ===== */
+function computeStrategy() {
+  const strategy = prefs.strategy || 'avalanche';
+  const targets = state.loans.map(l => {
+    const insts = state.installments.filter(i => i.loanId === l.id);
+    const chain = computeChain(insts);
+    let remaining = 0;
+    for (const i of insts) {
+      const c = chain[i.id];
+      if (c && c.remaining > 0) remaining += c.remaining;
+    }
+    return { loan: l, remaining, rate: Number(l.rate) || 0 };
+  }).filter(t => t.remaining > 0);
+  if (!targets.length) return null;
+  if (strategy === 'avalanche') {
+    targets.sort((a, b) => b.rate - a.rate || a.remaining - b.remaining);
+  } else {
+    targets.sort((a, b) => a.remaining - b.remaining || b.rate - a.rate);
+  }
+  return { strategy, target: targets[0], all: targets };
+}
+function setStrategy(s) {
+  prefs.strategy = s;
+  savePrefs();
+  render();
+}
+
+/* ===== Simulator ===== */
+function simulatePayoff(extraMonthly) {
+  const remaining = state.installments.map(i => ({
+    loanId: i.loanId,
+    number: i.number,
+    dueDate: i.dueDate,
+    amount: Number(i.amount) || 0,
+    paid: Number(i.paid) || 0
+  }));
+  const today = todayJalali();
+  let months = 0;
+  while (months < 600) {
+    if (remaining.every(i => i.paid >= i.amount)) break;
+    const simDate = toJStr(addMonths(today, months));
+    for (const i of remaining) {
+      if (i.paid >= i.amount) continue;
+      if (compareDate(i.dueDate, simDate) <= 0) i.paid = i.amount;
+    }
+    if (extraMonthly > 0) {
+      const targets = state.loans.map(l => {
+        const li = remaining.filter(i => i.loanId === l.id);
+        const rem = li.reduce((s, i) => s + Math.max(0, i.amount - i.paid), 0);
+        return { loan: l, remaining: rem, rate: Number(l.rate) || 0 };
+      }).filter(x => x.remaining > 0);
+      const strategy = prefs.strategy || 'avalanche';
+      if (strategy === 'avalanche') targets.sort((a, b) => b.rate - a.rate || a.remaining - b.remaining);
+      else targets.sort((a, b) => a.remaining - b.remaining || b.rate - a.rate);
+      let extra = extraMonthly;
+      for (const t of targets) {
+        if (extra <= 0) break;
+        const li = remaining.filter(i => i.loanId === t.loan.id).sort((a, b) => a.number - b.number);
+        for (const i of li) {
+          if (extra <= 0) break;
+          const rem = Math.max(0, i.amount - i.paid);
+          if (rem > 0) {
+            const pay = Math.min(extra, rem);
+            i.paid += pay;
+            extra -= pay;
+          }
+        }
+      }
+    }
+    months++;
+  }
+  return { months };
+}
+function computeSimMax() {
+  const total = computeTotalRemaining();
+  const suggested = Math.round(total * 0.2 / 1000000) * 1000000;
+  return Math.max(1000000, Math.min(suggested, 100000000));
+}
+function onSimSlider(val) {
+  simulatorExtra = Number(val);
+  const valEl = document.querySelector('.sim-value');
+  if (valEl) valEl.textContent = formatRial(simulatorExtra) + ' ریال / ماه';
+  const resultEl = document.querySelector('.sim-result');
+  if (!resultEl) return;
+  const base = simulatePayoff(0);
+  const sim = simulatePayoff(simulatorExtra);
+  const saved = Math.max(0, base.months - sim.months);
+  if (base.months <= 0) { resultEl.innerHTML = ''; return; }
+  resultEl.innerHTML = `
+    <div class="muted small">بدون اضافه: ${toFa(base.months)} ماه</div>
+    ${sim.months < base.months
+      ? `<div class="sim-new">با اضافه: <strong>${toFa(sim.months)} ماه</strong> — ${toFa(saved)} ماه زودتر ✨</div>`
+      : ''}`;
+}
 
 /* ===== Render ===== */
 function render() {
@@ -976,9 +1020,7 @@ function renderToday() {
   const today = todayJalali();
   const todayStr = toJStr(today);
   const overdue = [];
-  let next = null;
-  let overdueCount = 0;
-  let dueThisMonth = 0;
+  let next = null, overdueCount = 0, dueThisMonth = 0;
   const cm = monthKey(todayStr);
 
   for (const loan of state.loans) {
@@ -1011,8 +1053,7 @@ function renderToday() {
   const realInterest = totalDue - netReceived;
   const paidThisMonth = computePaidThisMonth();
 
-  let settledLoans = 0;
-  let paidInstsCount = 0;
+  let settledLoans = 0, paidInstsCount = 0;
   for (const loan of state.loans) {
     const insts = state.installments.filter(i => i.loanId === loan.id);
     const chain = computeChain(insts);
@@ -1064,10 +1105,12 @@ function renderToday() {
 
   const freedom = computeFreedomDate();
   const freedomLabel = freedom ? 'تا آزادی: ' + monthLabel(freedom.slice(0, 7)) : 'آزادی کامل ✨';
-
   const pathHtml = prefs.visual === 'map'
     ? renderJourneyMap(percent, freedomLabel)
     : renderRing(percent, totalRemaining, freedomLabel);
+
+  const strategyHtml = renderStrategyCard();
+  const simulatorHtml = renderSimulatorCard();
 
   const mini = `
     <div class="stats">
@@ -1095,7 +1138,53 @@ function renderToday() {
       </div>
     </div>`;
 
-  wrap.innerHTML = hero + pathHtml + mini + fullStats;
+  wrap.innerHTML = hero + pathHtml + strategyHtml + simulatorHtml + mini + fullStats;
+}
+
+function renderStrategyCard() {
+  const s = computeStrategy();
+  if (!s) return '';
+  const reason = s.strategy === 'avalanche'
+    ? `بیشترین سود: ${toFa(s.target.rate)}٪`
+    : `کوچک‌ترین مانده`;
+  return `
+    <div class="card">
+      <div class="card-title">استراتژی پرداخت</div>
+      <div class="seg" style="margin-bottom:12px">
+        <button class="seg-btn ${s.strategy === 'avalanche' ? 'active' : ''}" onclick="setStrategy('avalanche')">بهمن‌واره</button>
+        <button class="seg-btn ${s.strategy === 'snowball' ? 'active' : ''}" onclick="setStrategy('snowball')">گلوله‌برفی</button>
+      </div>
+      <div class="muted small">حمله به:</div>
+      <div class="strategy-name">${esc(s.target.loan.name)}</div>
+      <div class="strategy-reason">${reason} • مانده: ${formatRial(s.target.remaining)} ریال</div>
+    </div>`;
+}
+
+function renderSimulatorCard() {
+  if (!state.loans.length) return '';
+  const total = computeTotalRemaining();
+  if (total <= 0) return '';
+  const max = computeSimMax();
+  const step = Math.max(100000, Math.round(max / 20 / 100000) * 100000);
+  if (simulatorExtra > max) simulatorExtra = max;
+  const base = simulatePayoff(0);
+  const sim = simulatePayoff(simulatorExtra);
+  const saved = Math.max(0, base.months - sim.months);
+  return `
+    <div class="card">
+      <div class="card-title">شبیه‌ساز آزادی</div>
+      <div class="muted small" style="margin-bottom:6px">پرداخت اضافه ماهانه:</div>
+      <input type="range" id="simSlider" min="0" max="${max}" step="${step}" value="${simulatorExtra}" oninput="onSimSlider(this.value)" class="slider">
+      <div class="sim-value">${formatRial(simulatorExtra)} ریال / ماه</div>
+      <div class="sim-result">
+        ${base.months > 0
+          ? `<div class="muted small">بدون اضافه: ${toFa(base.months)} ماه</div>
+             ${sim.months < base.months
+               ? `<div class="sim-new">با اضافه: <strong>${toFa(sim.months)} ماه</strong> — ${toFa(saved)} ماه زودتر ✨</div>`
+               : ''}`
+          : ''}
+      </div>
+    </div>`;
 }
 
 function renderRing(percent, remaining, freedomLabel) {
@@ -1115,10 +1204,7 @@ function renderRing(percent, remaining, freedomLabel) {
             </linearGradient>
           </defs>
           <circle cx="110" cy="110" r="${r}" class="ring-bg"/>
-          <circle cx="110" cy="110" r="${r}" class="ring-fg"
-            stroke="url(#ringGrad)"
-            stroke-dasharray="${circ}" stroke-dashoffset="${off}"
-            transform="rotate(-90 110 110)"/>
+          <circle cx="110" cy="110" r="${r}" class="ring-fg" stroke="url(#ringGrad)" stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 110 110)"/>
           <text x="110" y="112" text-anchor="middle" class="ring-text">${toFa(Math.round(percent))}٪</text>
           <text x="110" y="132" text-anchor="middle" class="ring-lbl">سبک‌تر شدی</text>
         </svg>
@@ -1132,21 +1218,17 @@ function renderJourneyMap(percent, freedomLabel) {
   const curT = Math.max(0, Math.min(1, percent / 100));
   function pt(t) {
     const u = 1 - t;
-    const x = u*u*290 + 2*u*t*170 + t*t*50;
-    const y = u*u*230 + 2*u*t*155 + t*t*50;
-    return { x, y };
+    return { x: u*u*290 + 2*u*t*170 + t*t*50, y: u*u*230 + 2*u*t*155 + t*t*50 };
   }
   const stations = [0, 0.25, 0.5, 0.75, 1];
   const curPos = pt(curT);
   const startPos = pt(0);
   const endPos = pt(1);
-
   let stationsHtml = '';
   for (const t of stations) {
     const p = pt(t);
     const passed = curT >= t;
-    const isEnd = t === 1;
-    const isStart = t === 0;
+    const isEnd = t === 1, isStart = t === 0;
     const r = isEnd ? 12 : 8;
     const fill = passed ? '#E8A48A' : '#0E2422';
     const stroke = passed ? '#D2795A' : '#6FD1C0';
@@ -1155,11 +1237,9 @@ function renderJourneyMap(percent, freedomLabel) {
       stationsHtml += `<text x="${p.x.toFixed(1)}" y="${(p.y + 20).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${passed ? '#E8A48A' : '#9FB2AC'}">${toFa(Math.round(t*100))}٪</text>`;
     }
   }
-
   const progressPath = curT > 0
     ? `<path d="M ${startPos.x} ${startPos.y} Q 170 155 ${curPos.x} ${curPos.y}" fill="none" stroke="url(#pathGrad)" stroke-width="6" stroke-linecap="round"/>`
     : '';
-
   return `
     <div class="card">
       <div class="card-title">نقشه‌ی سفر</div>
@@ -1190,20 +1270,14 @@ function renderLoans() {
   const today = todayJalali();
   const todayStr = toJStr(today);
   const overdueCount = state.loans.filter(l => loanHasOverdue(l, todayStr)).length;
-
-  const chip = `<button class="filter-chip ${filterOverdue ? 'active' : ''}" onclick="toggleFilter()">
-    ${overdueCount > 0 ? '⚠️ عقب‌افتاده‌ها (' + toFa(overdueCount) + ')' : 'عقب‌افتاده‌ها'}
-  </button>`;
-
+  const chip = `<button class="filter-chip ${filterOverdue ? 'active' : ''}" onclick="toggleFilter()">${overdueCount > 0 ? '⚠️ عقب‌افتاده‌ها (' + toFa(overdueCount) + ')' : 'عقب‌افتاده‌ها'}</button>`;
   const filtered = filterOverdue ? state.loans.filter(l => loanHasOverdue(l, todayStr)) : state.loans;
   let html = `<div class="section-head"><h2>وام‌ها</h2><span class="muted small">${toFa(filtered.length)} وام</span></div>${chip}`;
-
   if (filtered.length === 0) {
     html += `<div class="card empty"><div class="muted">${filterOverdue ? 'هیچ وام عقب‌افتاده‌ای نداری' : 'هنوز وامی ثبت نکرده‌ای'}</div></div>`;
     wrap.innerHTML = html;
     return;
   }
-
   for (const loan of filtered) {
     const insts = state.installments.filter(i => i.loanId === loan.id).sort((a, b) => a.number - b.number);
     const chain = computeChain(insts);
@@ -1219,7 +1293,6 @@ function renderLoans() {
     const hasOverdue = loanHasOverdue(loan, todayStr);
     const unpaid = insts.filter(i => chain[i.id] && chain[i.id].remaining > 0).sort((a, b) => compareDate(a.dueDate, b.dueDate));
     const nearestUnpaid = unpaid.length ? unpaid[0].dueDate : '—';
-
     const badgeCls = isSettled ? 'settled' : (hasOverdue ? 'overdue' : '');
     const badgeTxt = isSettled ? 'تسویه ✓' : (hasOverdue ? 'عقب‌افتاده' : progress + '٪');
 
@@ -1242,8 +1315,7 @@ function renderLoans() {
       const rowCls = realStatus === 'paid' ? 'paid' : (isOverdue ? 'overdue' : (realStatus === 'partial' ? 'partial' : ''));
       const payCount = (i.payments && i.payments.length) || 0;
       const paymentsHtml = payCount > 0
-        ? `<button class="payments-link" onclick="showPayments('${i.id}')">${toFa(payCount)} پرداخت</button>`
-        : '—';
+        ? `<button class="payments-link" onclick="showPayments('${i.id}')">${toFa(payCount)} پرداخت</button>` : '—';
       const penaltyHtml = (i.penalty && i.penalty > 0) ? `<span style="color:#E07A6A;font-weight:800;">${formatRial(i.penalty)}</span>` : '—';
       const surplusHtml = (c.surplusFromBefore && c.surplusFromBefore > 0) ? `<span style="color:#6FD1C0;font-weight:800;">${formatRial(c.surplusFromBefore)}</span>` : '—';
       const stampHtml = i.stamp ? `<span style="margin-right:4px">${i.stamp}</span>` : '';
@@ -1290,12 +1362,9 @@ function renderLoans() {
           <div class="info-line"><span class="lbl">جمع جریمه‌ها</span><span class="val" style="color:${loanPenalty > 0 ? '#E07A6A' : '#F3EFE8'}">${formatRial(loanPenalty)} ریال</span></div>
           <div class="info-line"><span class="lbl">تاریخ دریافت</span><span class="val">${loan.startDate}</span></div>
           <div class="info-line"><span class="lbl">اولین قسط</span><span class="val">${loan.firstDate}</span></div>
-
           <div class="table-wrap">
             <table>
-              <thead><tr>
-                <th>#</th><th>سررسید</th><th>روزها</th><th>مبلغ</th><th>جریمه</th><th>اضافه‌پرداخت</th><th>پرداختی</th><th>تاریخ‌ها</th><th>مانده</th><th>وضعیت</th><th>عملیات</th>
-              </tr></thead>
+              <thead><tr><th>#</th><th>سررسید</th><th>روزها</th><th>مبلغ</th><th>جریمه</th><th>اضافه‌پرداخت</th><th>پرداختی</th><th>تاریخ‌ها</th><th>مانده</th><th>وضعیت</th><th>عملیات</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>
@@ -1308,10 +1377,7 @@ function renderLoans() {
   }
   wrap.innerHTML = html;
 }
-function toggleLoan(id) {
-  const el = $('loan-' + id);
-  if (el) el.classList.toggle('open');
-}
+function toggleLoan(id) { const el = $('loan-' + id); if (el) el.classList.toggle('open'); }
 function toggleFilter() { filterOverdue = !filterOverdue; render(); }
 
 /* ===== Calendar ===== */
@@ -1321,15 +1387,10 @@ function renderCalendar() {
     wrap.innerHTML = `<div class="card empty"><div class="muted">برای دیدن تقویم، اول وام ثبت کن</div></div>`;
     return;
   }
-  if (calYear === null) {
-    const t = todayJalali();
-    calYear = t.y;
-    calMonth = t.m;
-  }
+  if (calYear === null) { const t = todayJalali(); calYear = t.y; calMonth = t.m; }
   calByDate = {};
   const today = todayJalali();
   calTodayStr = toJStr(today);
-
   for (const loan of state.loans) {
     const insts = state.installments.filter(i => i.loanId === loan.id);
     const chain = computeChain(insts);
@@ -1340,7 +1401,6 @@ function renderCalendar() {
       calByDate[inst.dueDate].push({ loan, inst, c, status: statusOf(inst, c) });
     }
   }
-
   const firstDow = jalaliWeekdayStart(calYear, calMonth);
   const days = monthLen(calYear, calMonth);
   let cells = '';
@@ -1368,9 +1428,7 @@ function renderCalendar() {
         <div class="cal-title">${monthLabel(monthPrefix)}</div>
         <button class="btn tiny ghost" onclick="calChange(1)">بعدی ›</button>
       </div>
-      <div class="cal-head">
-        <div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div>
-      </div>
+      <div class="cal-head"><div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div></div>
       <div class="cal-grid">${cells}</div>
       <div class="legend">
         <span><i class="dot" style="background:#E8A48A"></i> مانده</span>
@@ -1391,8 +1449,7 @@ function calChange(delta) {
 }
 function calGoToday() {
   const t = todayJalali();
-  calYear = t.y;
-  calMonth = t.m;
+  calYear = t.y; calMonth = t.m;
   renderCalendar();
 }
 function showCalDay(ds) {
@@ -1425,54 +1482,37 @@ function showCalDay(ds) {
 function updateMoreUI() {
   const wrap = $('view-more');
   const stampedCount = state.installments.filter(i => i.stamp).length;
-
   wrap.innerHTML = `
     <div class="section-head"><h2>بیشتر</h2></div>
-
     <div class="card">
       <div class="card-title">نمایش</div>
       <div class="row">
-        <div class="row-main">
-          <div class="row-title">نمای مسیر</div>
-          <div class="muted small">شکل نمایش پیشرفت</div>
-        </div>
-        <div class="seg">
+        <div class="row-main"><div class="row-title">نمای مسیر</div><div class="muted small">شکل نمایش پیشرفت</div></div>
+        <div class="seg" style="width:auto">
           <button class="seg-btn ${prefs.visual === 'ring' ? 'active' : ''}" onclick="setVisual('ring')">حلقه</button>
           <button class="seg-btn ${prefs.visual === 'map' ? 'active' : ''}" onclick="setVisual('map')">نقشه</button>
         </div>
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">حس</div>
       <div class="row">
-        <div class="row-main">
-          <div class="row-title">صدای پرداخت</div>
-          <div class="muted small">تینگ نرم روی ثبت پرداخت</div>
-        </div>
+        <div class="row-main"><div class="row-title">صدای پرداخت</div><div class="muted small">تینگ نرم روی ثبت پرداخت</div></div>
         <div class="toggle ${prefs.sound ? 'on' : ''}" onclick="toggleSound()"><div class="knob"></div></div>
       </div>
       <div class="row">
-        <div class="row-main">
-          <div class="row-title">لرزش ملایم</div>
-          <div class="muted small">ویبره‌ی کوتاه هنگام تأیید</div>
-        </div>
+        <div class="row-main"><div class="row-title">لرزش ملایم</div><div class="muted small">ویبره‌ی کوتاه هنگام تأیید</div></div>
         <div class="toggle ${prefs.vibration ? 'on' : ''}" onclick="toggleVibration()"><div class="knob"></div></div>
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">یادآور مهربان</div>
       <div class="row">
-        <div class="row-main">
-          <div class="row-title">اعلان قسط</div>
-          <div class="muted small">۳ روز قبل، روز سررسید، روز بعد</div>
-        </div>
+        <div class="row-main"><div class="row-title">اعلان قسط</div><div class="muted small">۳ روز قبل، روز سررسید، روز بعد</div></div>
         <div class="toggle ${prefs.reminders ? 'on' : ''}" onclick="toggleReminders()"><div class="knob"></div></div>
       </div>
       ${prefs.reminders ? `<button class="row-btn" onclick="testReminder()"><span>✨ تست اعلان</span><span class="arrow">‹</span></button>` : ''}
     </div>
-
     <div class="card">
       <div class="card-title">دستاورد</div>
       <button class="row-btn" onclick="showStamps()">
@@ -1480,7 +1520,6 @@ function updateMoreUI() {
         <span class="arrow">‹</span>
       </button>
     </div>
-
     <div class="card">
       <div class="card-title">داده‌ها</div>
       <button class="row-btn" onclick="exportExcel()"><span>📊 خروجی اکسل (CSV)<div class="sub">خلاصه و جزئیات در یک فایل</div></span><span class="arrow">‹</span></button>
@@ -1492,7 +1531,6 @@ function updateMoreUI() {
       </label>
       <div class="muted small" style="padding:8px 4px;text-align:center">داده‌ها فقط روی همین گوشی، رمزنگاری‌شده با AES-GCM</div>
     </div>
-
     <div class="card">
       <div class="card-title">امنیت</div>
       <button class="row-btn" onclick="lockNow()"><span>🔒 قفل فوری</span><span class="arrow">‹</span></button>
@@ -1500,15 +1538,8 @@ function updateMoreUI() {
     </div>`;
 }
 function setVisual(v) { prefs.visual = v; savePrefs(); updateMoreUI(); }
-function toggleSound() {
-  prefs.sound = !prefs.sound; savePrefs(); updateMoreUI();
-  if (prefs.sound) playPaySound();
-  vibSoft();
-}
-function toggleVibration() {
-  prefs.vibration = !prefs.vibration; savePrefs(); updateMoreUI();
-  if (prefs.vibration) vibSoft();
-}
+function toggleSound() { prefs.sound = !prefs.sound; savePrefs(); updateMoreUI(); if (prefs.sound) playPaySound(); vibSoft(); }
+function toggleVibration() { prefs.vibration = !prefs.vibration; savePrefs(); updateMoreUI(); if (prefs.vibration) vibSoft(); }
 async function toggleReminders() {
   if (prefs.reminders) { prefs.reminders = false; savePrefs(); updateMoreUI(); toast('یادآور خاموش شد'); return; }
   if (!('Notification' in window)) { toast('مرورگرت از اعلان پشتیبانی نمی‌کند'); vibErr(); return; }
@@ -1520,10 +1551,8 @@ async function toggleReminders() {
 }
 function testReminder() {
   if (Notification.permission !== 'granted') { toast('اول یادآور را روشن کن'); return; }
-  try {
-    new Notification('تست یادآور', { body: 'همه‌چیز درست کار می‌کند ✨', icon: 'icon.svg', tag: 'test_' + Date.now() });
-    toast('اعلان تست فرستاده شد');
-  } catch { toast('اعلان فرستاده نشد'); }
+  try { new Notification('تست یادآور', { body: 'همه‌چیز درست کار می‌کند ✨', icon: 'icon.svg', tag: 'test_' + Date.now() }); toast('اعلان تست فرستاده شد'); }
+  catch { toast('اعلان فرستاده نشد'); }
 }
 function checkReminders() {
   if (!prefs.reminders) return;
@@ -1560,8 +1589,8 @@ function checkReminders() {
 /* ===== Add loan ===== */
 function openAddLoan() {
   const t = todayJalali();
-  if (!$('lstart').value) $('lstart').value = toJStr(t);
-  if (!$('lfirst').value) $('lfirst').value = toJStr(addMonths(t, 1));
+  $('lstart').value = toJStr(t);
+  $('lfirst').value = toJStr(addMonths(t, 1));
   ['lname', 'ltotal', 'lrate', 'lcount', 'lfee'].forEach(id => $(id).value = '');
   openModal('addModal');
 }
@@ -1574,31 +1603,21 @@ async function addLoan() {
   const fee = parseNum($('lfee').value);
   const start = normalizeDate($('lstart').value);
   const first = normalizeDate($('lfirst').value);
-
-  if (!name || total <= 0 || !count || count < 1 || !start || !first) {
-    toast('فیلدها را کامل کن'); vibErr(); return;
-  }
+  if (!name || total <= 0 || !count || count < 1 || !start || !first) { toast('فیلدها را کامل کن'); vibErr(); return; }
   if (rate < 0 || fee < 0) { toast('عدد نامعتبر'); vibErr(); return; }
-
   const per = calcInstallment(total, rate, count);
   const loanId = 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  const loan = { id: loanId, name, total, rate, count, fee, per, startDate: start, firstDate: first, createdAt: Date.now() };
-  state.loans.push(loan);
-
+  state.loans.push({ id: loanId, name, total, rate, count, fee, per, startDate: start, firstDate: first, createdAt: Date.now() });
   const firstJ = parseJ(first);
   if (!firstJ) { toast('تاریخ اولین قسط نامعتبر'); vibErr(); return; }
   for (let i = 0; i < count; i++) {
     const due = addMonths(firstJ, i);
-    state.installments.push({
-      id: 'i_' + loanId + '_' + (i + 1),
-      loanId, number: i + 1, dueDate: toJStr(due),
-      amount: per, paid: 0, penalty: 0, payments: [], status: 'pending'
-    });
+    state.installments.push({ id: 'i_' + loanId + '_' + (i + 1), loanId, number: i + 1, dueDate: toJStr(due), amount: per, paid: 0, penalty: 0, payments: [], status: 'pending' });
   }
-
   await saveState();
   closeModal('addModal');
   playPaySound(); vibSave();
+  simulatorExtra = 0;
   render();
   toast('وام جدید ثبت شد 🌿');
 }
@@ -1606,9 +1625,7 @@ function deleteLoan(loanId) {
   askConfirm('این وام و همه اقساطش حذف شود؟', async () => {
     state.loans = state.loans.filter(l => l.id !== loanId);
     state.installments = state.installments.filter(i => i.loanId !== loanId);
-    await saveState();
-    render();
-    toast('وام حذف شد');
+    await saveState(); render(); toast('وام حذف شد');
   });
 }
 
@@ -1622,14 +1639,9 @@ function openPay(loanId, instId) {
   const c = chain[instId] || { remaining: inst.amount, surplusFromBefore: 0 };
   currentPay = { loanId, instId };
   baseRemaining = c.remaining;
-
   let surplusLine = '';
   if (c.surplusFromBefore > 0) surplusLine = `<br>💰 اضافه‌پرداخت از قبل: <strong>${formatRial(c.surplusFromBefore)} ریال</strong>`;
-  $('payInfo').innerHTML = `قسط ${toFa(inst.number)} از ${esc(loan.name)}<br>
-    سررسید ${inst.dueDate}<br>
-    مبلغ قسط: ${formatRial(inst.amount)} ریال<br>
-    مانده این قسط: <strong>${formatRial(c.remaining)} ریال</strong>${surplusLine}`;
-
+  $('payInfo').innerHTML = `قسط ${toFa(inst.number)} از ${esc(loan.name)}<br>سررسید ${inst.dueDate}<br>مبلغ قسط: ${formatRial(inst.amount)} ریال<br>مانده این قسط: <strong>${formatRial(c.remaining)} ریال</strong>${surplusLine}`;
   const pen = Number(inst.penalty) || 0;
   $('hasPenalty').checked = pen > 0;
   $('penaltyAmount').value = pen > 0 ? Number(pen).toLocaleString('en-US') : '';
@@ -1639,8 +1651,7 @@ function openPay(loanId, instId) {
   openModal('payModal');
 }
 function togglePenaltyField() {
-  const chk = $('hasPenalty');
-  const field = $('penaltyField');
+  const chk = $('hasPenalty'), field = $('penaltyField');
   if (chk.checked) field.classList.add('open');
   else { field.classList.remove('open'); $('penaltyAmount').value = ''; }
   syncPayAmount();
@@ -1669,27 +1680,20 @@ async function confirmPay() {
   const date = normalizeDate($('payDate').value);
   const hasPenalty = $('hasPenalty').checked;
   const penalty = hasPenalty ? parseNum($('penaltyAmount').value) : 0;
-
   if (amount <= 0) { toast('مبلغ نامعتبر'); vibErr(); return; }
   if (!date) { toast('تاریخ نامعتبر'); vibErr(); return; }
   if (hasPenalty && penalty <= 0) { toast('مبلغ جریمه را وارد کن'); vibErr(); return; }
-
   const inst = state.installments.find(i => i.id === currentPay.instId);
   if (!inst) return;
-
   inst.penalty = penalty;
   if (!inst.payments) inst.payments = [];
   inst.payments.push({ amount, date });
   inst.paid = inst.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
-
   recomputeLoan(currentPay.loanId);
   const insts = state.installments.filter(i => i.loanId === currentPay.loanId);
   const chain = computeChain(insts);
   const wasPaid = chain[inst.id] && chain[inst.id].remaining <= 0;
-  if (wasPaid && !inst.stamp) {
-    inst.stamp = STAMPS[Math.floor(Math.random() * STAMPS.length)];
-  }
-
+  if (wasPaid && !inst.stamp) inst.stamp = STAMPS[Math.floor(Math.random() * STAMPS.length)];
   await saveState();
   closeModal('payModal');
   playPaySound();
@@ -1702,18 +1706,12 @@ function showPayments(instId) {
   if (!inst) return;
   $('paymentsTitle').textContent = 'پرداخت‌های قسط ' + toFa(inst.number);
   const list = $('paymentsList');
-  if (!inst.payments || !inst.payments.length) {
-    list.innerHTML = `<div class="center muted small" style="padding:20px">هیچ پرداختی ثبت نشده</div>`;
-  } else {
-    list.innerHTML = inst.payments.map((p, idx) => `
-      <div class="payment-item">
-        <div class="payment-item-info">
-          <div class="payment-item-date">${p.date}</div>
-          <div class="payment-item-amount">${formatRial(p.amount)} ریال</div>
-        </div>
-        <button class="payment-delete" onclick="deletePayment('${instId}',${idx})">×</button>
-      </div>`).join('');
-  }
+  if (!inst.payments || !inst.payments.length) list.innerHTML = `<div class="center muted small" style="padding:20px">هیچ پرداختی ثبت نشده</div>`;
+  else list.innerHTML = inst.payments.map((p, idx) => `
+    <div class="payment-item">
+      <div class="payment-item-info"><div class="payment-item-date">${p.date}</div><div class="payment-item-amount">${formatRial(p.amount)} ریال</div></div>
+      <button class="payment-delete" onclick="deletePayment('${instId}',${idx})">×</button>
+    </div>`).join('');
   openModal('paymentsModal');
 }
 function deletePayment(instId, idx) {
@@ -1723,10 +1721,7 @@ function deletePayment(instId, idx) {
     inst.payments.splice(idx, 1);
     inst.paid = inst.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
     recomputeLoan(inst.loanId);
-    await saveState();
-    render();
-    showPayments(instId);
-    toast('پرداخت حذف شد');
+    await saveState(); render(); showPayments(instId); toast('پرداخت حذف شد');
   });
 }
 
@@ -1745,13 +1740,7 @@ function showStamps() {
     for (const s of stamped) {
       const loan = state.loans.find(l => l.id === s.loanId);
       const d = s.payments && s.payments.length ? s.payments[s.payments.length - 1].date : s.dueDate;
-      html += `<div class="stamp-item">
-        <div class="stamp-big">${s.stamp}</div>
-        <div class="stamp-info">
-          <div class="stamp-name">${loan ? esc(loan.name) : 'وام'} — قسط ${toFa(s.number)}</div>
-          <div class="stamp-date">${d}</div>
-        </div>
-      </div>`;
+      html += `<div class="stamp-item"><div class="stamp-big">${s.stamp}</div><div class="stamp-info"><div class="stamp-name">${loan ? esc(loan.name) : 'وام'} — قسط ${toFa(s.number)}</div><div class="stamp-date">${d}</div></div></div>`;
     }
     html += '</div>';
     el.innerHTML = html;
@@ -1782,13 +1771,8 @@ async function importBackup(event) {
   try {
     const text = await file.text();
     const data = JSON.parse(text);
-    if (!data || data.v !== 1 || !data.salt || !data.iv || !data.ct) {
-      toast('فایل بکاپ معتبر نیست'); vibErr(); return;
-    }
-    askConfirm('داده‌های فعلی جایگزین می‌شوند. ادامه؟', () => {
-      localStorage.setItem(VAULT_KEY, JSON.stringify(data));
-      location.reload();
-    });
+    if (!data || data.v !== 1 || !data.salt || !data.iv || !data.ct) { toast('فایل بکاپ معتبر نیست'); vibErr(); return; }
+    askConfirm('داده‌های فعلی جایگزین می‌شوند. ادامه؟', () => { localStorage.setItem(VAULT_KEY, JSON.stringify(data)); location.reload(); });
   } catch { toast('خطا در خواندن فایل'); vibErr(); }
 }
 function csvEscape(val) {
@@ -1809,12 +1793,8 @@ function exportExcel() {
     const totalPayableLoan = (Number(l.per) || 0) * (Number(l.count) || 0);
     const netReceived = (Number(l.total) || 0) - (Number(l.fee) || 0);
     const loanRemaining = Math.max(0, totalPayableLoan + loanPenalty - loanPaid);
-    sumPrincipal += Number(l.total) || 0;
-    sumPayable += totalPayableLoan;
-    sumFee += Number(l.fee) || 0;
-    sumPaid += loanPaid;
-    sumPenalty += loanPenalty;
-    sumRemaining += loanRemaining;
+    sumPrincipal += Number(l.total) || 0; sumPayable += totalPayableLoan; sumFee += Number(l.fee) || 0;
+    sumPaid += loanPaid; sumPenalty += loanPenalty; sumRemaining += loanRemaining;
     csv += [l.name, l.total, l.rate, l.count, l.per, l.fee || 0, netReceived, totalPayableLoan, loanPaid, loanRemaining, loanPenalty].map(csvEscape).join(',') + '\n';
   }
   csv += '\nمجموع کل\n';
@@ -1836,10 +1816,7 @@ function exportExcel() {
   toast('فایل اکسل (CSV) ذخیره شد 📊');
 }
 function wipeAll() {
-  askConfirm('همه داده‌ها و رمز پاک می‌شود. ادامه؟', () => {
-    localStorage.removeItem(VAULT_KEY);
-    location.reload();
-  });
+  askConfirm('همه داده‌ها و رمز پاک می‌شود. ادامه؟', () => { localStorage.removeItem(VAULT_KEY); location.reload(); });
 }
 
 /* ===== Init ===== */
@@ -1851,9 +1828,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('unlockBtn').addEventListener('click', unlockVault);
   $('pinUnlock').addEventListener('keydown', e => { if (e.key === 'Enter') unlockVault(); });
   $('pin2').addEventListener('keydown', e => { if (e.key === 'Enter') setupVault(); });
+  $('dpYear').addEventListener('change', onDpChange);
+  $('dpMonth').addEventListener('change', onDpChange);
   initVault();
 });
-
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!locked) hiddenAt = Date.now(); }
   else {
@@ -1867,11 +1845,8 @@ window.addEventListener('focus', () => {
   if (!locked && hiddenAt && Date.now() - hiddenAt > LOCK_DELAY) lockVault();
   hiddenAt = 0;
 });
-
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
 </script>
 </body>
