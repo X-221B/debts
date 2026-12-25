@@ -121,6 +121,28 @@
   .hero-empty h3 { font-size: 17px; font-weight: 900; color: var(--jade-deep); margin: 0 0 6px; }
   .hero-empty p { font-size: 13px; color: var(--ink-soft); margin: 0; }
 
+  .overdue-list { margin-top: 14px; position: relative; z-index: 1; }
+  .overdue-row {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(199, 74, 61, 0.18);
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .overdue-row:last-child { margin-bottom: 0; }
+  .or-info { flex: 1; min-width: 0; }
+  .or-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .or-meta { font-size: 11px; color: var(--ink-soft); font-weight: 600; margin-top: 2px; }
+  .or-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .or-amount { font-size: 12.5px; font-weight: 900; color: var(--danger); white-space: nowrap; }
+  .or-pay {
+    background: linear-gradient(135deg, #E8987A, #C46F4E); color: #fff;
+    border: none; border-radius: 10px; padding: 6px 12px;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(232, 152, 122, 0.32);
+    touch-action: manipulation;
+  }
+  .or-pay:active { transform: scale(0.95); }
+
   .path-card {
     background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EE 100%);
     border: 1px solid var(--line); border-radius: var(--r-xl);
@@ -203,17 +225,17 @@
   .loan-progress-wrap { margin-top: 10px; padding-right: 6px; }
   .loan-progress-bar { background: var(--paper-2); height: 8px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
   .loan-progress-fill { background: linear-gradient(90deg, var(--jade), var(--rose)); height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-  .loan-progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); font-weight: 600; margin-top: 6px; }
+  .loan-progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); font-weight: 600; margin-top: 6px; gap: 8px; }
   .loan-detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); padding-right: 6px; }
   .loan-card.open .loan-detail { display: block; animation: slideDown 0.25s ease-out; }
   @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-  .loan-info-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; border-bottom: 1px dotted var(--line-strong); }
+  .loan-info-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; border-bottom: 1px dotted var(--line-strong); gap: 8px; }
   .loan-info-line:last-child { border: none; }
   .loan-info-line .lbl { color: var(--ink-faint); font-weight: 600; }
   .loan-info-line .val { color: var(--ink); font-weight: 700; }
 
   .table-wrap { overflow-x: auto; margin-top: 10px; border-radius: var(--r-md); border: 1px solid var(--line); -webkit-overflow-scrolling: touch; background: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 880px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 1000px; }
   th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th { background: var(--jade-pale); color: var(--jade-deep); font-weight: 800; font-size: 10.5px; }
   tr.paid { background: rgba(232, 152, 122, 0.06); }
@@ -856,19 +878,31 @@ async function renderToday(loans, insts, today) {
     return;
   }
 
+  const todayStr = toJalaliString(today);
+
+  // جمع‌آوری همه‌ی اقساط عقب‌افتاده + پیدا کردن نزدیک‌ترین قسط آینده
+  const overdueItems = [];
   let nextInst = null, nextLoan = null, nextRemaining = 0;
+
   for (const loan of loans) {
     const loanInsts = insts.filter(i => i.loanId === loan.id);
     const chain = computeRemainingChain(loanInsts);
     for (const inst of loanInsts) {
       const c = chain[inst.id];
       if (!c || c.remaining <= 0) continue;
+      const dueJ = parseJalali(inst.dueDate);
+      const daysLeft = daysBetween(today, dueJ);
+      if (daysLeft < 0) {
+        overdueItems.push({ inst, loan, remaining: c.remaining, daysLeft });
+      }
       if (!nextInst || compareJalaliDate(inst.dueDate, nextInst.dueDate) < 0) {
         nextInst = inst; nextLoan = loan; nextRemaining = c.remaining;
       }
     }
   }
+  overdueItems.sort((a, b) => compareJalaliDate(a.inst.dueDate, b.inst.dueDate));
 
+  // محاسبات پایه
   const totalPayable = loans.reduce((s, l) => s + l.per * l.count, 0);
   const totalPenalty = insts.reduce((s, i) => s + (i.penalty || 0), 0);
   const totalPaid = insts.reduce((s, i) => s + i.paid, 0);
@@ -876,7 +910,7 @@ async function renderToday(loans, insts, today) {
   const totalRemaining = totalDue - totalPaid;
   const paidPercent = totalDue > 0 ? Math.min(100, (totalPaid / totalDue) * 100) : 0;
 
-  const cm = monthKey(toJalaliString(today));
+  const cm = monthKey(todayStr);
   let dueThisMonth = 0, overdueCount = 0;
   for (const loan of loans) {
     const loanInsts = insts.filter(i => i.loanId === loan.id);
@@ -885,24 +919,45 @@ async function renderToday(loans, insts, today) {
       const c = chain[inst.id];
       if (!c || c.remaining <= 0) continue;
       if (monthKey(inst.dueDate) === cm) dueThisMonth += c.remaining;
-      if (compareJalaliDate(inst.dueDate, toJalaliString(today)) < 0) overdueCount++;
+      if (compareJalaliDate(inst.dueDate, todayStr) < 0) overdueCount++;
     }
   }
 
-  if (nextInst) {
+  // ===== HERO =====
+  if (overdueItems.length > 0) {
+    const overdueTotal = overdueItems.reduce((s, it) => s + it.remaining, 0);
+    heroWrap.innerHTML = `
+      <div class="hero overdue">
+        <div class="hero-label">⚠️ عقب‌افتاده</div>
+        <div class="hero-title">${toFa(overdueItems.length)} قسط عقب‌افتاده داری</div>
+        <div class="hero-meta">جمع کل: ${formatRial(overdueTotal)} ریال</div>
+        <div class="overdue-list">
+          ${overdueItems.map(it => {
+            const days = Math.abs(it.daysLeft);
+            return `
+              <div class="overdue-row">
+                <div class="or-info">
+                  <div class="or-title">${it.loan.name} — قسط ${toFa(it.inst.number)}</div>
+                  <div class="or-meta">سررسید ${it.inst.dueDate} • ${toFa(days)} روز گذشته</div>
+                </div>
+                <div class="or-right">
+                  <div class="or-amount">${formatRial(it.remaining)}</div>
+                  <button class="or-pay" onclick="openPayModal(${it.loan.id}, ${it.inst.id})">پرداخت</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  } else if (nextInst) {
     const dueJ = parseJalali(nextInst.dueDate);
     const daysLeft = daysBetween(today, dueJ);
-    const isOverdue = daysLeft < 0;
-    const heroClass = 'hero' + (isOverdue ? ' overdue' : '');
     let statusLine;
     if (daysLeft > 0) statusLine = toFa(daysLeft) + ' روز مانده';
     else if (daysLeft === 0) statusLine = 'امروز';
     else statusLine = toFa(Math.abs(daysLeft)) + ' روز گذشته';
-    const label = isOverdue ? 'عقب‌افتاده' : 'قدم بعدی تو';
-
     heroWrap.innerHTML = `
-      <div class="${heroClass}">
-        <div class="hero-label">${label}</div>
+      <div class="hero">
+        <div class="hero-label">قدم بعدی تو</div>
         <div class="hero-title">${nextLoan.name} — قسط ${toFa(nextInst.number)}</div>
         <div class="hero-meta">سررسید ${nextInst.dueDate} • ${statusLine}</div>
         <div class="hero-amount">${formatRial(nextRemaining)}<small>ریال</small></div>
@@ -921,6 +976,7 @@ async function renderToday(loans, insts, today) {
       </div>`;
   }
 
+  // ===== RING =====
   const r = 92;
   const circ = 2 * Math.PI * r;
   const dashOffset = circ - (paidPercent / 100) * circ;
@@ -936,7 +992,7 @@ async function renderToday(loans, insts, today) {
               <stop offset="100%" stop-color="#C46F4E"/>
             </linearGradient>
           </defs>
-          <circle cx="110" cy="110" r="92" fill="none" stroke="#EDE3D8" stroke-width="16"/>
+          <circle cx="110" cy="110" r="92" fill="none" stroke="#CBE3DD" stroke-width="16"/>
           <circle cx="110" cy="110" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="16"
                   stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"
                   stroke-linecap="round" transform="rotate(-90 110 110)"/>
@@ -944,11 +1000,16 @@ async function renderToday(loans, insts, today) {
           <text x="110" y="130" text-anchor="middle" class="ring-label">سبک‌تر شدی</text>
         </svg>
       </div>
+      <div style="display:flex;justify-content:center;gap:18px;font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;">
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#E8987A;"></span> پرداخت‌شده</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#2E7A6F;"></span> مانده</span>
+      </div>
       <div class="path-note">
         <strong>${formatRial(totalPaid)}</strong> ریال پرداخت کردی، <strong>${formatRial(totalRemaining)}</strong> ریال مانده.
       </div>
     </div>`;
 
+  // ===== MINI STATS =====
   miniWrap.innerHTML = `
     <div class="mini-stats">
       <div class="mini rose">
@@ -965,6 +1026,7 @@ async function renderToday(loans, insts, today) {
       </div>
     </div>`;
 
+  // ===== REPORT =====
   const totalPrincipal = loans.reduce((s, l) => s + l.total, 0);
   const totalFee = loans.reduce((s, l) => s + (l.fee || 0), 0);
   const totalNetReceived = totalPrincipal - totalFee;
@@ -1000,22 +1062,25 @@ async function renderToday(loans, insts, today) {
         <div class="report-section-title">تصویر کلی</div>
         <div class="report-grid">
           <div class="report-item rose"><div class="ri-label">کل اصل وام‌ها</div><div class="ri-value">${formatRial(totalPrincipal)}</div></div>
-          <div class="report-item"><div class="ri-label">مبلغ نهایی پرداختی</div><div class="ri-value">${formatRial(totalPayable)}</div></div>
+          <div class="report-item"><div class="ri-label">مبلغ نهایی (کل پرداختی)</div><div class="ri-value">${formatRial(totalPayable)}</div></div>
           <div class="report-item jade"><div class="ri-label">خالص دریافتی</div><div class="ri-value">${formatRial(totalNetReceived)}</div></div>
-          <div class="report-item warning"><div class="ri-label">سود کل</div><div class="ri-value">${formatRial(totalInterest)}</div></div>
+          <div class="report-item warning"><div class="ri-label">سود پرداختی (کل)</div><div class="ri-value">${formatRial(totalInterest)}</div></div>
           <div class="report-item"><div class="ri-label">مجموع کارمزد</div><div class="ri-value">${formatRial(totalFee)}</div></div>
-          <div class="report-item warning"><div class="ri-label">سود واقعی</div><div class="ri-value">${formatRial(totalRealInterest)}</div></div>
-          <div class="report-item danger"><div class="ri-label">جمع جریمه‌ها</div><div class="ri-value">${formatRial(totalPenalty)}</div></div>
-          <div class="report-item"><div class="ri-label">پرداختی این ماه</div><div class="ri-value">${formatRial(paidThisMonth)}</div></div>
+          <div class="report-item warning"><div class="ri-label">سود واقعی پرداختی</div><div class="ri-value">${formatRial(totalRealInterest)}</div></div>
+          <div class="report-item danger"><div class="ri-label">جمع مبالغ جریمه</div><div class="ri-value">${formatRial(totalPenalty)}</div></div>
+          <div class="report-item danger"><div class="ri-label">باقی‌مانده</div><div class="ri-value">${formatRial(totalRemaining)}</div></div>
+          <div class="report-item jade"><div class="ri-label">کل پرداختی (تا الان)</div><div class="ri-value">${formatRial(totalPaid)}</div></div>
+          <div class="report-item"><div class="ri-label">جمع پرداختی این ماه</div><div class="ri-value">${formatRial(paidThisMonth)}</div></div>
+          <div class="report-item"><div class="ri-label">اقساط قابل پرداخت این ماه</div><div class="ri-value">${formatRial(dueThisMonth)}</div></div>
         </div>
-        <div class="report-section-title">اقساط</div>
+        <div class="report-section-title">اقساط و وام‌ها</div>
         <div class="report-grid">
           <div class="report-item"><div class="ri-label">تعداد وام‌ها</div><div class="ri-value">${toFa(loans.length)}</div></div>
-          <div class="report-item"><div class="ri-label">تسویه‌نشده</div><div class="ri-value">${toFa(unsettledLoans)}</div></div>
-          <div class="report-item jade"><div class="ri-label">تسویه‌شده</div><div class="ri-value">${toFa(settledLoans)}</div></div>
-          <div class="report-item"><div class="ri-label">کل اقساط</div><div class="ri-value">${toFa(totalInstsCount)}</div></div>
-          <div class="report-item jade"><div class="ri-label">پرداخت‌شده</div><div class="ri-value">${toFa(paidInstsCount)}</div></div>
-          <div class="report-item danger"><div class="ri-label">مانده</div><div class="ri-value">${toFa(remainingInstsCount)}</div></div>
+          <div class="report-item"><div class="ri-label">وام‌های تسویه‌نشده</div><div class="ri-value">${toFa(unsettledLoans)}</div></div>
+          <div class="report-item jade"><div class="ri-label">وام‌های تسویه‌شده</div><div class="ri-value">${toFa(settledLoans)}</div></div>
+          <div class="report-item"><div class="ri-label">تعداد کل اقساط</div><div class="ri-value">${toFa(totalInstsCount)}</div></div>
+          <div class="report-item danger"><div class="ri-label">اقساط مانده</div><div class="ri-value">${toFa(remainingInstsCount)}</div></div>
+          <div class="report-item jade"><div class="ri-label">اقساط پرداخت‌شده</div><div class="ri-value">${toFa(paidInstsCount)}</div></div>
         </div>
       </div>
     </div>`;
@@ -1054,6 +1119,8 @@ async function renderLoans(loans, insts, today) {
     const loanTotalPaid = li.reduce((s, i) => s + i.paid, 0);
     const loanRemaining = (totalPayableLoan + loanPenalty) - loanTotalPaid;
     const isSettled = loanRemaining <= 0;
+    const unpaidList = li.filter(i => chain[i.id] && chain[i.id].remaining > 0).sort((a,b) => compareJalaliDate(a.dueDate, b.dueDate));
+    const nearestUnpaid = unpaidList.length ? unpaidList[0].dueDate : null;
 
     html += `
       <div class="loan-card" id="loan-${l.id}">
@@ -1070,49 +1137,75 @@ async function renderLoans(loans, insts, today) {
             <span>${toFa(paidCount)} از ${toFa(l.count)} قسط</span>
             <span>${formatRial(loanRemaining)} ریال مانده</span>
           </div>
+          <div class="loan-progress-meta" style="margin-top:4px;">
+            <span>پرداخت‌شده: ${formatRial(loanTotalPaid)} ریال</span>
+            <span>${loanPenalty > 0 ? 'جریمه: ' + formatRial(loanPenalty) + ' ریال' : ''}</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:5px;">
+            نزدیک‌ترین قسط پرداخت‌نشده: ${nearestUnpaid || 'همه پرداخت شده ✓'}
+          </div>
         </div>
         <div class="loan-detail">
           <div class="loan-info-line"><span class="lbl">اصل وام</span><span class="val">${formatRial(l.total)}</span></div>
-          <div class="loan-info-line"><span class="lbl">نرخ سود</span><span class="val">${toFa(l.rate)}٪</span></div>
-          <div class="loan-info-line"><span class="lbl">مبلغ نهایی</span><span class="val">${formatRial(totalPayableLoan)}</span></div>
-          <div class="loan-info-line"><span class="lbl">کارمزد</span><span class="val">${formatRial(l.fee || 0)}</span></div>
+          <div class="loan-info-line"><span class="lbl">نرخ سود سالانه</span><span class="val">${toFa(l.rate)}٪</span></div>
+          <div class="loan-info-line"><span class="lbl">تعداد اقساط</span><span class="val">${toFa(l.count)}</span></div>
+          <div class="loan-info-line"><span class="lbl">مبلغ هر قسط</span><span class="val">${formatRial(l.per)}</span></div>
+          <div class="loan-info-line"><span class="lbl">مبلغ نهایی (کل پرداختی)</span><span class="val">${formatRial(totalPayableLoan)}</span></div>
+          <div class="loan-info-line"><span class="lbl">مبلغ کارمزد</span><span class="val">${formatRial(l.fee || 0)}</span></div>
           <div class="loan-info-line"><span class="lbl">خالص دریافتی</span><span class="val">${formatRial(netReceived)}</span></div>
-          <div class="loan-info-line"><span class="lbl">سود واقعی</span><span class="val">${formatRial(totalPayableLoan + loanPenalty - netReceived)}</span></div>
+          <div class="loan-info-line"><span class="lbl">سود واقعی پرداختی</span><span class="val">${formatRial(totalPayableLoan + loanPenalty - netReceived)}</span></div>
           <div class="loan-info-line"><span class="lbl">درصد سود واقعی</span><span class="val">${realRate}٪</span></div>
-          ${loanPenalty > 0 ? `<div class="loan-info-line"><span class="lbl">جمع جریمه‌ها</span><span class="val" style="color:var(--danger)">${formatRial(loanPenalty)}</span></div>` : ''}
-          <div class="loan-info-line"><span class="lbl">تاریخ دریافت</span><span class="val">${l.startDate}</span></div>
-          <div class="loan-info-line"><span class="lbl">اولین قسط</span><span class="val">${l.firstDate}</span></div>
+          <div class="loan-info-line"><span class="lbl">جمع جریمه‌های این وام</span><span class="val" style="color:${loanPenalty > 0 ? 'var(--danger)' : 'var(--ink)'}">${formatRial(loanPenalty)}</span></div>
+          <div class="loan-info-line"><span class="lbl">تاریخ دریافت وام</span><span class="val">${l.startDate}</span></div>
+          <div class="loan-info-line"><span class="lbl">تاریخ اولین قسط</span><span class="val">${l.firstDate}</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>#</th><th>سررسید</th><th>روزها</th><th>قسط</th><th>جریمه</th><th>پرداختی</th><th>باقی‌مانده</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+              <thead><tr>
+                <th>#</th><th>سررسید</th><th>روزها</th><th>مبلغ قسط</th><th>جریمه</th><th>اضافه‌پرداخت</th><th>پرداختی</th><th>تاریخ‌ها</th><th>باقی‌مانده</th><th>وضعیت</th><th>عملیات</th>
+              </tr></thead>
               <tbody>
                 ${li.map(i => {
                   const c = chain[i.id] || { realAmount: i.amount, remaining: i.amount, surplusFromBefore: 0 };
                   const realRemaining = c.remaining;
+                  const surplusBefore = c.surplusFromBefore || 0;
                   const realStatus = computeStatus(i, c);
                   const dueJ = parseJalali(i.dueDate);
                   const daysLeft = daysBetween(today, dueJ);
                   const isOverdue = realStatus !== 'paid' && daysLeft < 0;
+
                   let daysText;
                   if (realStatus === 'paid') daysText = '—';
                   else if (daysLeft > 0) daysText = toFa(daysLeft) + ' روز';
                   else if (daysLeft === 0) daysText = 'امروز';
                   else daysText = toFa(Math.abs(daysLeft)) + ' روز پیش';
+
                   let badge;
                   if (realStatus === 'paid') badge = '<span class="badge paid">پرداخت‌شده</span>';
                   else if (isOverdue) badge = '<span class="badge overdue">عقب‌افتاده</span>';
                   else if (realStatus === 'partial') badge = '<span class="badge partial">ناقص</span>';
                   else badge = '<span class="badge pending">در انتظار</span>';
+
                   const rowClass = realStatus === 'paid' ? 'paid' : (isOverdue ? 'overdue' : (realStatus === 'partial' ? 'partial' : ''));
                   const payCount = (i.payments && i.payments.length) || 0;
-                  const paymentsHtml = payCount > 0 ? `<button class="payments-link" onclick="showPayments(${i.id})">${toFa(payCount)} پرداخت</button>` : '—';
+                  const paymentsHtml = payCount > 0
+                    ? `<button class="payments-link" onclick="showPayments(${i.id})">${toFa(payCount)} پرداخت</button>`
+                    : '—';
+                  const surplusHtml = surplusBefore > 0
+                    ? `<span style="color:var(--rose-deep);font-weight:800;">${formatRial(surplusBefore)}</span>`
+                    : '—';
+                  const penaltyHtml = (i.penalty && i.penalty > 0)
+                    ? `<span style="color:var(--danger);font-weight:800;">${formatRial(i.penalty)}</span>`
+                    : '—';
+
                   return `<tr class="${rowClass}">
                     <td>${toFa(i.number)}</td>
                     <td>${i.dueDate}</td>
                     <td style="font-size:10px;">${daysText}</td>
                     <td>${formatRial(i.amount)}</td>
-                    <td>${i.penalty > 0 ? '<span style="color:var(--danger)">' + formatRial(i.penalty) + '</span>' : '—'}</td>
+                    <td>${penaltyHtml}</td>
+                    <td>${surplusHtml}</td>
                     <td>${formatRial(i.paid)}</td>
+                    <td>${paymentsHtml}</td>
                     <td style="font-weight:800;color:${realRemaining > 0 ? 'var(--danger)' : 'var(--jade)'}">${formatRial(realRemaining)}</td>
                     <td>${badge}</td>
                     <td>${realStatus !== 'paid' ? `<button class="pay-btn-small" onclick="openPayModal(${l.id}, ${i.id})">پرداخت</button>` : '✓'}</td>
