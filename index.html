@@ -1319,4 +1319,419 @@ async function renderLoans(loans, insts, today) {
           </div>
           <div class="scroll-hint">← جدول را افقی بکشید →</div>
           <div style="margin-top:12px;">
-            <button class="btn btn-danger btn-small" onclick="deleteLoan(${l.id
+            <button class="btn btn-danger btn-small" onclick="deleteLoan(${l.id})">🗑 حذف این وام</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  list.innerHTML = html;
+}
+
+function toggleLoan(id) { document.getElementById('loan-' + id).classList.toggle('open'); }
+function toggleFilter() { filterOverdue = !filterOverdue; render(); }
+
+/* ===== Calendar ===== */
+async function renderCalendar(loans, insts, today) {
+  if (calYear === null || calMonth === null) {
+    calYear = today.y;
+    calMonth = today.m;
+  }
+  const byDate = {};
+  for (const loan of loans) {
+    const li = insts.filter(i => i.loanId === loan.id);
+    const chain = computeRemainingChain(li);
+    for (const inst of li) {
+      const c = chain[inst.id];
+      if (!byDate[inst.dueDate]) byDate[inst.dueDate] = [];
+      byDate[inst.dueDate].push({
+        inst, loan,
+        remaining: c ? c.remaining : inst.amount,
+        status: computeStatus(inst, c)
+      });
+    }
+  }
+  window._calByDate = byDate;
+  window._calTodayStr = toJalaliString(today);
+
+  const firstDow = jalaliWeekdayStart(calYear, calMonth);
+  const daysInMonth = jalaliMonthLength(calYear, calMonth);
+  let cells = '';
+  for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${calYear}/${String(calMonth).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+    const items = byDate[dateStr] || [];
+    const isToday = dateStr === window._calTodayStr;
+    const hasOverdue = items.some(it => it.remaining > 0 && compareJalaliDate(dateStr, window._calTodayStr) < 0);
+    const hasUnpaid = items.some(it => it.remaining > 0);
+    const hasPaid = items.length > 0 && items.every(it => it.remaining <= 0);
+    let cls = 'cal-cell';
+    if (isToday) cls += ' today';
+    if (hasOverdue) cls += ' overdue';
+    else if (hasUnpaid) cls += ' has-due';
+    else if (hasPaid) cls += ' has-paid';
+    cells += `<div class="${cls}" onclick="showCalDay('${dateStr}')">
+      <div>${toFa(d)}</div>
+      ${items.length > 0 ? '<div class="cal-day-dot"></div>' : ''}
+    </div>`;
+  }
+
+  const totalItems = Object.values(byDate).reduce((s, arr) => s + arr.length, 0);
+  document.getElementById('calCount').textContent = toFa(totalItems) + ' قسط';
+
+  document.getElementById('calendarList').innerHTML = `
+    <div class="month-card">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="calChangeMonth(-1)">‹ قبلی</button>
+        <div class="cal-month-label">${monthLabel(`${calYear}/${String(calMonth).padStart(2,'0')}`)}</div>
+        <button class="cal-nav-btn" onclick="calChangeMonth(1)">بعدی ›</button>
+      </div>
+      <div class="cal-grid-head">
+        <div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div>
+      </div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-legend">
+        <span><span class="dot" style="background:var(--rose);"></span> مانده</span>
+        <span><span class="dot" style="background:var(--danger);"></span> عقب‌افتاده</span>
+        <span><span class="dot" style="background:var(--jade);"></span> پرداخت‌شده</span>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <button class="cal-nav-btn" onclick="calGoToday()">برو به امروز</button>
+      </div>
+    </div>
+    <div id="calDayDetail"></div>`;
+}
+
+function calChangeMonth(delta) {
+  calMonth += delta;
+  if (calMonth > 12) { calMonth = 1; calYear++; }
+  if (calMonth < 1) { calMonth = 12; calYear--; }
+  render();
+}
+function calGoToday() {
+  const t = todayJalali();
+  calYear = t.y;
+  calMonth = t.m;
+  render();
+}
+function showCalDay(dateStr) {
+  const byDate = window._calByDate || {};
+  const items = byDate[dateStr] || [];
+  const el = document.getElementById('calDayDetail');
+  if (items.length === 0) {
+    el.innerHTML = `<div class="month-card"><div style="text-align:center;padding:20px;color:var(--ink-faint);font-weight:600;">در این روز قسطی نیست</div></div>`;
+    return;
+  }
+  let html = `<div class="month-card">
+    <div class="month-head">
+      <div class="month-name">${dateStr}</div>
+      <div class="month-total">${toFa(items.length)} قسط</div>
+    </div>`;
+  for (const it of items) {
+    const isPaid = it.remaining <= 0;
+    const isOverdue = !isPaid && compareJalaliDate(dateStr, window._calTodayStr) < 0;
+    html += `<div class="cal-item ${isPaid ? 'paid' : ''}">
+      <div class="cal-item-info">
+        <div class="cal-item-title">
+          ${it.loan.name} — قسط ${toFa(it.inst.number)}
+          ${isOverdue ? '<span class="badge overdue">عقب‌افتاده</span>' : ''}
+          ${isPaid ? '<span class="badge paid">پرداخت</span>' : ''}
+        </div>
+        <div class="cal-item-meta">مبلغ قسط: ${formatRial(it.inst.amount)} ریال</div>
+      </div>
+      <div class="cal-item-amount">${isPaid ? '✓' : formatRial(it.remaining)}</div>
+    </div>`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function addLoan() {
+  const name = document.getElementById('name').value.trim();
+  const total = parseFormattedNumber(document.getElementById('total').value);
+  const rate = +document.getElementById('rate').value;
+  const count = +document.getElementById('count').value;
+  const fee = parseFormattedNumber(document.getElementById('fee').value);
+  const startDateRaw = document.getElementById('startDate').value.trim();
+  const firstDateRaw = document.getElementById('firstDate').value.trim();
+  if (!name || !total || !rate || !count || !startDateRaw || !firstDateRaw) { alert('همه‌ی فیلدها رو پر کن'); return; }
+  const startDate = normalizeDate(startDateRaw);
+  const firstDate = normalizeDate(firstDateRaw);
+  if (!startDate || !firstDate) { alert('فرمت تاریخ باید ۸ رقم باشه (مثلاً 14050710)'); return; }
+  const per = calcInstallment(total, rate, count);
+  const loanId = await db.loans.add({ name, total, rate, count, fee, per, startDate, firstDate, createdAt: Date.now() });
+  const first = parseJalali(firstDate);
+  const installments = [];
+  for (let i = 0; i < count; i++) {
+    const due = addMonthsSafe(first, i);
+    installments.push({ loanId, number: i + 1, dueDate: toJalaliString(due), amount: per, paid: 0, penalty: 0, payments: [], status: 'pending' });
+  }
+  await db.installments.bulkAdd(installments);
+  ['name','total','rate','count','fee','startDate','firstDate'].forEach(id => document.getElementById(id).value = '');
+  closeAddLoan();
+  showToast('وام جدید ثبت شد 🌿');
+  render();
+}
+
+async function deleteLoan(id) {
+  if (!confirm('مطمئنی؟ کل وام و اقساطش حذف می‌شه')) return;
+  await db.installments.where('loanId').equals(id).delete();
+  await db.loans.delete(id);
+  showToast('وام حذف شد');
+  render();
+}
+
+function syncPayAmount() {
+  const chk = document.getElementById('hasPenalty');
+  const penalty = chk.checked ? parseFormattedNumber(document.getElementById('penaltyAmount').value) : 0;
+  document.getElementById('payAmount').value = Number(baseRemaining + penalty).toLocaleString('en-US');
+}
+function togglePenaltyField() {
+  const chk = document.getElementById('hasPenalty');
+  const field = document.getElementById('penaltyField');
+  if (chk.checked) { field.classList.add('open'); syncPayAmount(); }
+  else { field.classList.remove('open'); document.getElementById('penaltyAmount').value = ''; syncPayAmount(); }
+}
+function setPayAmount(mode) {
+  const chk = document.getElementById('hasPenalty');
+  const penalty = chk.checked ? parseFormattedNumber(document.getElementById('penaltyAmount').value) : 0;
+  const full = baseRemaining + penalty;
+  if (mode === 'full') document.getElementById('payAmount').value = full.toLocaleString('en-US');
+  else if (mode === 'half') document.getElementById('payAmount').value = Math.round(full / 2).toLocaleString('en-US');
+}
+function setPayDate(offset) {
+  const now = new Date();
+  now.setDate(now.getDate() + offset);
+  const j = jalaali.toJalaali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  document.getElementById('payDate').value = toJalaliString({ y: j.jy, m: j.jm, d: j.jd });
+}
+async function openPayModal(loanId, instId) {
+  const inst = await db.installments.get(instId);
+  const loan = await db.loans.get(loanId);
+  if (!inst || !loan) return;
+  const insts = await db.installments.where('loanId').equals(loanId).toArray();
+  const chain = computeRemainingChain(insts);
+  const info = chain[inst.id] || { remaining: inst.amount, surplusFromBefore: 0 };
+  currentPay = { loanId, instId };
+  baseRemaining = info.remaining;
+  const chk = document.getElementById('hasPenalty');
+  const penaltyInput = document.getElementById('penaltyAmount');
+  if (inst.penalty && inst.penalty > 0) {
+    chk.checked = true;
+    penaltyInput.value = Number(inst.penalty).toLocaleString('en-US');
+    document.getElementById('penaltyField').classList.add('open');
+  } else {
+    chk.checked = false;
+    penaltyInput.value = '';
+    document.getElementById('penaltyField').classList.remove('open');
+  }
+  let surplusLine = '';
+  if (info.surplusFromBefore > 0) surplusLine = `<br>💰 اضافه‌پرداخت از قبل: <strong>${formatRial(info.surplusFromBefore)} ریال</strong>`;
+  document.getElementById('payInfo').innerHTML = `قسط ${toFa(inst.number)} از ${loan.name} — سررسید ${inst.dueDate}<br>مبلغ قسط: ${formatRial(inst.amount)} ریال${surplusLine}<br>باقی‌مانده: <strong>${formatRial(info.remaining)} ریال</strong>`;
+  const curPenalty = inst.penalty || 0;
+  document.getElementById('payAmount').value = Number(info.remaining + curPenalty).toLocaleString('en-US');
+  document.getElementById('payDate').value = toJalaliString(todayJalali());
+  document.getElementById('payModal').classList.add('open');
+}
+function closePayModal() { document.getElementById('payModal').classList.remove('open'); }
+
+async function confirmPay() {
+  const amount = parseFormattedNumber(document.getElementById('payAmount').value);
+  const payDateRaw = document.getElementById('payDate').value.trim();
+  const hasPenalty = document.getElementById('hasPenalty').checked;
+  const penaltyAmount = hasPenalty ? parseFormattedNumber(document.getElementById('penaltyAmount').value) : 0;
+  if (!amount || amount <= 0) { alert('مبلغ درست وارد کن'); return; }
+  const payDate = normalizeDate(payDateRaw);
+  if (!payDate) { alert('تاریخ پرداخت رو درست وارد کن'); return; }
+  if (hasPenalty && penaltyAmount <= 0) { alert('مبلغ جریمه رو وارد کن'); return; }
+  const inst = await db.installments.get(currentPay.instId);
+  if (!inst) return;
+  inst.penalty = penaltyAmount;
+  if (!inst.payments) inst.payments = [];
+  inst.payments.push({ amount, date: payDate });
+  inst.paid = inst.payments.reduce((s, p) => s + p.amount, 0);
+  const insts = await db.installments.where('loanId').equals(currentPay.loanId).toArray();
+  const idx = insts.findIndex(i => i.id === inst.id);
+  if (idx >= 0) insts[idx] = inst;
+  const chain = computeRemainingChain(insts);
+  inst.status = computeStatus(inst, chain[inst.id]);
+  await db.installments.put(inst);
+  for (const other of insts) {
+    if (other.id === inst.id) continue;
+    const ns = computeStatus(other, chain[other.id]);
+    if (other.status !== ns) { other.status = ns; await db.installments.put(other); }
+  }
+  closePayModal();
+  showToast(chain[inst.id].remaining <= 0 ? 'یک قدم سبک‌تر شدی ✨' : 'پرداخت ثبت شد 💚');
+  render();
+}
+
+async function showPayments(instId) {
+  const inst = await db.installments.get(instId);
+  if (!inst) return;
+  document.getElementById('paymentsModalTitle').textContent = 'پرداخت‌های قسط ' + toFa(inst.number);
+  const list = document.getElementById('paymentsList');
+  if (!inst.payments || inst.payments.length === 0) {
+    list.innerHTML = '<div class="empty-state"><span class="emoji">📭</span>هیچ پرداختی ثبت نشده</div>';
+  } else {
+    list.innerHTML = inst.payments.map((p, idx) => `
+      <div class="payment-item">
+        <div class="payment-item-info">
+          <div class="payment-item-date">${p.date}</div>
+          <div class="payment-item-amount">${formatRial(p.amount)} ریال</div>
+        </div>
+        <button class="payment-delete" onclick="deletePayment(${instId}, ${idx})">×</button>
+      </div>`).join('');
+  }
+  document.getElementById('paymentsModal').classList.add('open');
+}
+function closePaymentsModal() { document.getElementById('paymentsModal').classList.remove('open'); }
+async function deletePayment(instId, paymentIndex) {
+  if (!confirm('این پرداخت حذف بشه؟')) return;
+  const inst = await db.installments.get(instId);
+  if (!inst || !inst.payments) return;
+  inst.payments.splice(paymentIndex, 1);
+  inst.paid = inst.payments.reduce((s, p) => s + p.amount, 0);
+  await db.installments.put(inst);
+  const insts = await db.installments.where('loanId').equals(inst.loanId).toArray();
+  const chain = computeRemainingChain(insts);
+  for (const i of insts) {
+    const ns = computeStatus(i, chain[i.id]);
+    if (i.status !== ns) { i.status = ns; await db.installments.put(i); }
+  }
+  render();
+  showPayments(instId);
+}
+
+async function exportBackup() {
+  const loans = await db.loans.toArray();
+  const installments = await db.installments.toArray();
+  const data = { version: 1, exportedAt: new Date().toISOString(), loans, installments };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const now = new Date();
+  const jal = jalaali.toJalaali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  a.download = `debts-backup-${jal.jy}-${String(jal.jm).padStart(2,'0')}-${String(jal.jd).padStart(2,'0')}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('فایل بکاپ ذخیره شد 💾');
+}
+
+function csvEscape(val) {
+  if (val === null || val === undefined) return '';
+  const str = String(val);
+  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+  return str;
+}
+
+async function exportExcel() {
+  const loans = await db.loans.orderBy('createdAt').reverse().toArray();
+  const insts = await db.installments.toArray();
+  let csv = '\uFEFF';
+
+  csv += 'خلاصه وام‌ها\n';
+  csv += 'نام وام,اصل وام,نرخ سود سالانه,تعداد اقساط,مبلغ هر قسط,کارمزد,خالص دریافتی,مبلغ نهایی,پرداختی تا الان,باقی‌مانده,جمع جریمه\n';
+
+  let sumPrincipal = 0, sumPayable = 0, sumFee = 0, sumPaid = 0, sumPenalty = 0, sumRemaining = 0;
+  for (const l of loans) {
+    const li = insts.filter(i => i.loanId === l.id);
+    const loanPaid = li.reduce((s, i) => s + i.paid, 0);
+    const loanPenalty = li.reduce((s, i) => s + (i.penalty || 0), 0);
+    const totalPayableLoan = l.per * l.count;
+    const netReceived = l.total - (l.fee || 0);
+    const loanRemaining = (totalPayableLoan + loanPenalty) - loanPaid;
+    sumPrincipal += l.total;
+    sumPayable += totalPayableLoan;
+    sumFee += (l.fee || 0);
+    sumPaid += loanPaid;
+    sumPenalty += loanPenalty;
+    sumRemaining += loanRemaining;
+    csv += [l.name, l.total, l.rate, l.count, l.per, l.fee || 0, netReceived, totalPayableLoan, loanPaid, loanRemaining, loanPenalty].map(csvEscape).join(',') + '\n';
+  }
+  csv += '\n';
+  csv += 'مجموع کل\n';
+  csv += ['جمع کل', sumPrincipal, '', '', '', sumFee, sumPrincipal - sumFee, sumPayable, sumPaid, sumRemaining, sumPenalty].map(csvEscape).join(',') + '\n';
+
+  csv += '\n\n';
+  csv += 'جزئیات اقساط\n';
+  csv += 'نام وام,شماره قسط,سررسید,مبلغ قسط,جریمه,پرداختی,باقی‌مانده,وضعیت\n';
+  for (const l of loans) {
+    const li = insts.filter(i => i.loanId === l.id).sort((a,b) => a.number - b.number);
+    const chain = computeRemainingChain(li);
+    for (const inst of li) {
+      const c = chain[inst.id] || { remaining: inst.amount };
+      const status = computeStatus(inst, c);
+      const statusFa = status === 'paid' ? 'پرداخت‌شده' : (status === 'partial' ? 'ناقص' : 'در انتظار');
+      csv += [l.name, inst.number, inst.dueDate, inst.amount, inst.penalty || 0, inst.paid, c.remaining, statusFa].map(csvEscape).join(',') + '\n';
+    }
+  }
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const now = new Date();
+  const jal = jalaali.toJalaali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  a.download = `debts-${jal.jy}-${String(jal.jm).padStart(2,'0')}-${String(jal.jd).padStart(2,'0')}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('فایل اکسل (CSV) ذخیره شد 📊');
+}
+
+async function handleImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!data.loans || !data.installments) { alert('فایل نامعتبر است'); return; }
+    if (!confirm(`این فایل شامل ${data.loans.length} وام و ${data.installments.length} قسط است.\nداده‌های فعلی جایگزین می‌شوند. ادامه؟`)) { event.target.value = ''; return; }
+    await db.loans.clear();
+    await db.installments.clear();
+    const idMap = {};
+    for (const loan of data.loans) {
+      const oldId = loan.id;
+      const nl = { ...loan }; delete nl.id;
+      const newId = await db.loans.add(nl);
+      idMap[oldId] = newId;
+    }
+    for (const inst of data.installments) {
+      const ni = { ...inst }; delete ni.id;
+      ni.loanId = idMap[inst.loanId];
+      await db.installments.add(ni);
+    }
+    showToast('بکاپ با موفقیت بازیابی شد ✓');
+    render();
+  } catch (e) { alert('خطا در خواندن فایل: ' + e.message); }
+  event.target.value = '';
+}
+
+document.querySelectorAll('.modal-backdrop').forEach(bd => {
+  bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+});
+
+render();
+
+// Splash: بعد از اولین رندر، ۱.۵ ثانیه نگه‌داری، سپس نرم محو می‌شود
+setTimeout(() => {
+  const sp = document.getElementById('splash');
+  if (sp) {
+    sp.classList.add('hide');
+    setTimeout(() => { sp.style.display = 'none'; }, 600);
+  }
+}, 1500);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+</body>
+</html>
