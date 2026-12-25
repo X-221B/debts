@@ -1,12 +1,13 @@
 {
-  "name": "مدیریت بدهی‌ها",
-  "short_name": "بدهی‌ها",
-  "description": "دفترچه‌ی آرام وام‌ها و اقساط",
+  "id": "./",
+  "name": "خزانه بدهی",
+  "short_name": "خزانه",
+  "description": "خزانه محلی و رمزنگاری‌شده برای وام‌ها و اقساط",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FBF6EF",
-  "theme_color": "#FBF6EF",
+  "background_color": "#0B1F1E",
+  "theme_color": "#0B1F1E",
   "orientation": "portrait",
   "lang": "fa",
   "dir": "rtl",
@@ -15,7 +16,13 @@
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
