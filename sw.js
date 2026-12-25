@@ -1,4 +1,4 @@
-const CACHE = 'debt-vault-v12';
+const CACHE = 'debt-vault-v13';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,6 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const cached = await c.match(e.request);
